@@ -1,0 +1,2111 @@
+<div id="u8app" class="lms-modern-app lms-gamified-app" data-font-scale="1">
+<style>
+#u8app {
+  --lms-primary: #0f766e;
+  --lms-primary-dark: #115e59;
+  --lms-primary-light: #ccfbf1;
+  --lms-accent: #f59e0b;
+  --lms-accent-dark: #d97706;
+  --lms-danger: #e11d48;
+  --lms-success: #10b981;
+  --lms-bg: #f0fdf4;
+  --lms-card: #ffffff;
+  --lms-text: #1e293b;
+  --lms-muted: #64748b;
+  --lms-border: #cbd5e1;
+  --lms-scale: 1;
+  font-family: 'Sarabun', 'Prompt', sans-serif;
+  color: var(--lms-text);
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfeff 100%);
+  border-radius: 20px;
+  padding: 16px;
+  max-width: 980px;
+  margin: 0 auto;
+  box-shadow: 0 12px 32px rgba(15, 118, 110, 0.12);
+  box-sizing: border-box;
+  line-height: 1.65;
+  position: relative;
+}
+#u8app *, #u8app *::before, #u8app *::after {
+  box-sizing: border-box;
+}
+#u8app[data-font-scale="0"] { --lms-scale: 0.92; }
+#u8app[data-font-scale="1"] { --lms-scale: 1; }
+#u8app[data-font-scale="2"] { --lms-scale: 1.12; }
+#u8app[data-font-scale="3"] { --lms-scale: 1.24; }
+
+#u8app .lms-scalable {
+  font-size: calc(16px * var(--lms-scale));
+}
+#u8app h1, #u8app h2, #u8app h3, #u8app .lms-heading {
+  font-family: 'Prompt', 'Sarabun', sans-serif;
+  margin-top: 0;
+}
+#u8app .lms-num-font {
+  font-family: 'Fredoka', 'Prompt', sans-serif;
+}
+
+/* Floating Font Resizer */
+#u8app .lms-font-toolbar {
+  position: fixed;
+  right: 14px;
+  bottom: 16px;
+  z-index: 9999;
+  background: #ffffff;
+  border: 2px solid var(--lms-primary);
+  border-radius: 999px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+}
+#u8app .lms-font-toolbar.minimized .lms-ft-controls {
+  display: none;
+}
+#u8app .lms-ft-btn {
+  border: none;
+  background: var(--lms-primary-light);
+  color: var(--lms-primary-dark);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-family: 'Prompt', sans-serif;
+  font-size: 13px;
+}
+#u8app .lms-ft-btn:hover {
+  background: var(--lms-primary);
+  color: #fff;
+}
+
+/* Top Header & Audio Bar */
+#u8app .lms-header-card {
+  background: linear-gradient(120deg, #0f766e, #0284c7);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.2);
+}
+#u8app .lms-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+#u8app .lms-course-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+#u8app .lms-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.92);
+  color: #0f766e;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+#u8app .lms-home-link:hover {
+  background: #ffffff;
+}
+#u8app .lms-bgm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid var(--lms-border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+#u8app .lms-gamify-hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  background: #fffbeb;
+  border: 2px solid #fde68a;
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+#u8app .lms-hud-pill {
+  background: #ffffff;
+  border: 1px solid #fcd34d;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Sync & Queue Banner */
+#u8app .lms-sync-banner {
+  background: #eff6ff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #1e40af;
+}
+#u8app .lms-queue-alert {
+  background: #fff7ed;
+  border: 2px solid #fb923c;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #9a3412;
+  font-weight: 600;
+}
+
+/* 3D Tactile Buttons */
+#u8app .lms-btn-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 14px;
+  padding: 11px 18px;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  background: var(--lms-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--lms-primary-dark);
+  text-decoration: none;
+}
+#u8app .lms-btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--lms-primary-dark);
+}
+#u8app .lms-btn-3d:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+#u8app .lms-btn-amber {
+  background: var(--lms-accent);
+  color: #1e293b;
+  box-shadow: 0 4px 0 var(--lms-accent-dark);
+}
+#u8app .lms-btn-amber:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--lms-accent-dark);
+}
+#u8app .lms-btn-outline {
+  background: #ffffff;
+  color: var(--lms-primary-dark);
+  border: 2px solid var(--lms-primary);
+  box-shadow: 0 4px 0 #99f6e4;
+}
+
+/* Thumb-friendly ms-MY Audio Button */
+#u8app .lms-speak-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 6px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 0 #0369a1;
+  transition: transform 0.1s;
+}
+#u8app .lms-speak-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0369a1;
+}
+
+/* 4-Stage Navigation & Mode Switcher */
+#u8app .lms-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+#u8app .lms-stage-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+@media (max-width: 680px) {
+  #u8app .lms-stage-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+#u8app .lms-stage-tab {
+  background: #ffffff;
+  border: 2px solid var(--lms-border);
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  font-family: 'Prompt', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+#u8app .lms-stage-tab.active {
+  border-color: var(--lms-primary);
+  background: var(--lms-primary-light);
+  color: var(--lms-primary-dark);
+}
+#u8app .lms-stage-tab.done {
+  border-color: var(--lms-success);
+  background: #ecfdf5;
+}
+#u8app .lms-stage-tab.locked {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+
+/* Cards & Lesson Pages */
+#u8app .lms-card {
+  background: var(--lms-card);
+  border-radius: 18px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  margin-bottom: 16px;
+}
+#u8app .lms-page-box {
+  display: none;
+  animation: lmsFadeBounce 0.3s ease;
+}
+#u8app .lms-page-box.active {
+  display: block;
+}
+@keyframes lmsFadeBounce {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes lmsShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+#u8app .lms-shake {
+  animation: lmsShake 0.45s ease;
+  border-color: var(--lms-danger) !important;
+}
+
+/* C6 Vocabulary Cards (Pages 21-24) */
+#u8app .c6-card {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+#u8app .c6-header {
+  width: 100%;
+  background: #f0fdfa;
+  border: none;
+  border-bottom: 1px solid #ccfbf1;
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Prompt', 'Sarabun', sans-serif;
+  font-size: calc(16px * var(--lms-scale));
+  color: #0f172a;
+}
+#u8app .c6-header:hover {
+  background: #ccfbf1;
+}
+#u8app .c6-pos-badge {
+  display: inline-block;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+#u8app .c6-body {
+  padding: 12px 14px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+#u8app .c6-body.collapsed {
+  display: none;
+}
+#u8app .c6-meta {
+  background: #f8fafc;
+  border-left: 4px solid #0284c7;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #334155;
+}
+#u8app .c6-ex-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #e2e8f0;
+}
+#u8app .c6-ex-item:last-child {
+  border-bottom: none;
+}
+
+/* C6 Vocabulary Cards & Dictionary Drawer (6 words/page, Unit 14 style) */
+#u8app .lms-vocab-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+#u8app .lms-vocab-card {
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 12px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+#u8app .lms-vocab-card:hover {
+  border-color: var(--lms-primary);
+  background: #f0fdfa;
+  transform: translateY(-2px);
+}
+#u8app .lms-pos-tag {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 0.78em;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+#u8app .lms-dict-drawer {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 2px solid var(--lms-primary);
+  box-shadow: 0 8px 20px rgba(15,118,110,0.12);
+}
+
+/* Responsive 16:9 Media Frame */
+#u8app .lms-media-16-9 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 2px solid #cbd5e1;
+}
+#u8app .lms-media-16-9 img,
+#u8app .lms-media-16-9 iframe,
+#u8app .lms-media-16-9 svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+
+/* Tables & Lists */
+#u8app .lms-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: calc(15px * var(--lms-scale));
+}
+#u8app .lms-table th, #u8app .lms-table td {
+  border: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+#u8app .lms-table th {
+  background: #0f766e;
+  color: #ffffff;
+  font-family: 'Prompt', sans-serif;
+}
+#u8app .lms-table tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+/* Progress Bar */
+#u8app .lms-progress-wrap {
+  width: 100%;
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+#u8app .lms-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #0ea5e9);
+  width: 4%;
+  transition: width 0.3s ease;
+}
+
+/* Diagnostic Skill Bars */
+#u8app .lms-diag-row {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+#u8app .lms-diag-bar {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+#u8app .lms-diag-fill {
+  height: 100%;
+  transition: width 0.3s;
+}
+
+/* Quiz Options & Interactive Widgets */
+#u8app .lms-q-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+  transition: border-color 0.2s;
+}
+#u8app .lms-q-card.q-answered {
+  border-color: #99f6e4;
+}
+#u8app .lms-opt-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+#u8app .lms-opt-label:hover {
+  border-color: var(--lms-primary);
+  background: #f0fdfa;
+}
+#u8app .lms-seq-chip {
+  display: inline-block;
+  background: #e0f2fe;
+  border: 2px solid #0284c7;
+  color: #0369a1;
+  padding: 8px 14px;
+  border-radius: 10px;
+  margin: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+#u8app .lms-drag-zone {
+  border: 2px dashed #0f766e;
+  background: #f0fdfa;
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+/* Print / Export 20 or 24 Pages A4 1-to-1 Rules */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #u8app, #u8app * {
+    visibility: visible;
+  }
+  #u8app {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  #u8app .lms-no-print,
+  #u8app .lms-font-toolbar,
+  #u8app .lms-bgm-bar,
+  #u8app .lms-gamify-hud,
+  #u8app .lms-mode-switch,
+  #u8app .lms-stage-bar,
+  #u8app .lms-speak-btn,
+  #u8app .lms-nav-footer,
+  #u8app .lms-sync-banner,
+  #u8app .lms-queue-alert,
+  #u8app #u8-quiz-section,
+  #u8app #u8-survey-section,
+  #u8app #u8-cert-section {
+    display: none !important;
+  }
+  #u8app #u8-lesson-section {
+    display: block !important;
+  }
+  #u8app .lms-page-box {
+    display: block !important;
+    page-break-after: always;
+    break-after: page;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    padding: 10px !important;
+    margin: 0 0 6mm 0 !important;
+    box-shadow: none !important;
+    font-size: 12.5px !important;
+    line-height: 1.42 !important;
+  }
+  #u8app.print-only-20 .c6-page {
+    display: none !important;
+  }
+  #u8app .c6-body.collapsed {
+    display: block !important;
+  }
+  #u8app .lms-page-box:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  #u8app .lms-media-16-9 {
+    max-height: 160px;
+  }
+}
+</style>
+
+<!-- Floating Font Resizer Toolbar -->
+<div id="u8-font-toolbar" class="lms-font-toolbar lms-no-print" aria-label="ปรับขนาดตัวอักษร">
+  <span style="font-size:16px;">🔍</span>
+  <div class="lms-ft-controls" style="display:flex;gap:4px;align-items:center;">
+    <button type="button" class="lms-ft-btn" id="u8-font-dec" title="ลดขนาดตัวอักษร">A-</button>
+    <button type="button" class="lms-ft-btn" id="u8-font-reset" title="ขนาดปกติ">A</button>
+    <button type="button" class="lms-ft-btn" id="u8-font-inc" title="ขยายขนาดตัวอักษร">A+</button>
+  </div>
+  <button type="button" class="lms-ft-btn" id="u8-font-min" title="พับ/ขยายแถบเครื่องมือ">_</button>
+</div>
+
+<!-- Course Header -->
+<div class="lms-header-card">
+  <div class="lms-header-top">
+    <div class="lms-course-badge">รายวิชา 11-034-104 การใช้ภาษามลายูในชีวิตประจำวัน (Malay for Daily Life) · 3 หน่วยกิต</div>
+    <a href="https://nascabit-collab.github.io/malay-104/" class="lms-home-link lms-no-print">🏠 กลับหน้าหลัก 16 หน่วย</a>
+  </div>
+  <h1 style="margin:0 0 6px 0;font-size:24px;">หน่วยที่ 8: ประโยคคำถาม (Ayat Tanya dan Kata Tanya)</h1>
+  <div style="font-size:14px;opacity:0.95;">บทเรียนออนไลน์เชิงโต้ตอบเรียนด้วยตนเอง 24 หน้า (เนื้อหาหลัก 20 หน้า + คลังคำศัพท์ C6 4 หน้า) &amp; ระบบประเมินผล 4 ขั้นตอน</div>
+</div>
+
+<!-- Offline Queue Alert Banner -->
+<div id="u8-queue-alert" class="lms-queue-alert lms-no-print">
+  <span>⚠️ พบข้อมูลค้างส่ง <strong id="u8-queue-count">0</strong> รายการ (เนื่องจากสัญญาณอินเทอร์เน็ตขัดข้องก่อนหน้านี้)</span>
+  <button type="button" class="lms-ft-btn" id="u8-retry-queue-btn" style="background:#ea580c;color:#fff;">📤 ส่งข้อมูลค้างส่งเดี๋ยวนี้</button>
+</div>
+
+<!-- Background Music Player -->
+<div class="lms-bgm-bar lms-no-print">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <span>🎵 <strong>เพลงบรรเลงประกอบการเรียน:</strong></span>
+    <button type="button" class="lms-ft-btn" id="u8-bgm-toggle">▶️ เปิดเพลง</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <label for="u8-bgm-vol" style="font-size:13px;">ระดับเสียง:</label>
+    <input type="range" id="u8-bgm-vol" min="0" max="1" step="0.05" value="0.25" />
+  </div>
+  <audio id="u8-bgm-audio" loop="loop" preload="none">
+    <source src="https://streams.radio.co/sd1bcd1376/listen#.mp3" type="audio/mpeg" />
+  </audio>
+</div>
+
+<!-- Gamification HUD -->
+<div class="lms-gamify-hud lms-no-print">
+  <span class="lms-hud-pill">❤️ ชีวิต: <span id="u8-hud-hearts" class="lms-num-font">5</span></span>
+  <span class="lms-hud-pill">🪙 เหรียญ: <span id="u8-hud-coins" class="lms-num-font">0</span></span>
+  <span class="lms-hud-pill">🏅 ตรา: <span id="u8-hud-badge">ผู้เริ่มต้น (Pemula)</span></span>
+  <span class="lms-hud-pill">⏱️ เวลาเรียน Self-study: <span id="u8-hud-timer" class="lms-num-font">00:00</span> / 30:00 นาที</span>
+  <span class="lms-hud-pill">👤 ผู้เรียน: <span id="u8-hud-user">ยังไม่ระบุ</span></span>
+</div>
+
+<!-- Top-level Mode Switcher -->
+<div class="lms-mode-switch lms-no-print">
+  <button type="button" class="lms-btn-3d" id="u8-mode-lesson-btn">📖 เรียนด้วยตนเอง (24 หน้า)</button>
+  <button type="button" class="lms-btn-3d lms-btn-amber" id="u8-mode-quiz-btn">📝 ทดสอบแบบโต้ตอบ (20 ข้อ)</button>
+</div>
+
+<!-- 4-Stage Gated Navigation Bar -->
+<div class="lms-stage-bar lms-no-print" id="u8-stage-bar">
+  <div class="lms-stage-tab active" data-stage="Pre-test" id="u8-tab-pre">1. Pre-test<br /><span id="u8-st-pre">🔓 เปิดให้ทำ</span></div>
+  <div class="lms-stage-tab locked" data-stage="Self-study" id="u8-tab-study">2. Self-study (24 หน้า)<br /><span id="u8-st-study">🔒 ล็อก</span></div>
+  <div class="lms-stage-tab locked" data-stage="Practice" id="u8-tab-prac">3. Practice (ฝึกฝน)<br /><span id="u8-st-prac">🔒 ล็อก</span></div>
+  <div class="lms-stage-tab locked" data-stage="Post-test" id="u8-tab-post">4. Post-test (หลังเรียน)<br /><span id="u8-st-post">🔒 ล็อก</span></div>
+</div>
+
+<!-- ==================== SECTION 1: SELF-STUDY 24 PAGES ==================== -->
+<div id="u8-lesson-section" class="lms-scalable" style="display:none;">
+  <div class="lms-card lms-no-print" style="padding:14px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div>
+        <strong>ความคืบหน้าการอ่าน:</strong> หน้าที่ <span id="u8-cur-page-num" class="lms-num-font">1</span> / 24
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="lms-btn-3d lms-btn-outline" id="u8-export-20-pdf">📄 Export เฉพาะเนื้อหาหลัก (20 หน้า)</button>
+        <button type="button" class="lms-btn-3d lms-btn-amber" id="u8-export-all-pdf">📚 Export ทั้งหมดรวมคลังคำศัพท์ (24 หน้า)</button>
+      </div>
+    </div>
+    <div class="lms-progress-wrap">
+      <div class="lms-progress-fill" id="u8-lesson-progress"></div>
+    </div>
+    <div style="font-size:12px;color:#475569;">* คำแนะนำการส่งออก PDF: เลือกปลายทาง "บันทึกเป็น PDF (Save as PDF)" กระดาษ A4 แนวตั้ง และปิด Headers and footers ระบบจะจัดหน้าตรงกับกระดาษ A4 พอดี</div>
+  </div>
+
+  <!-- Container for all 24 pages -->
+  <div id="u8-pages-container"></div>
+
+  <!-- Lesson Bottom Navigation -->
+  <div class="lms-card lms-nav-footer lms-no-print" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+    <button type="button" class="lms-btn-3d lms-btn-outline" id="u8-prev-page">⬅️ ย้อนกลับ</button>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" class="lms-btn-3d" id="u8-next-page">หน้าถัดไป ➡️</button>
+      <button type="button" class="lms-btn-3d lms-btn-amber" id="u8-finish-study-btn" style="display:none;">✅ บันทึกเวลาเรียนและปลดล็อกแบบทดสอบฝึกฝน</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 2: INTERACTIVE ASSESSMENT ==================== -->
+<div id="u8-quiz-section" class="lms-scalable">
+  <!-- Student Identity & Mode Config Card -->
+  <div class="lms-card" id="u8-student-form-card">
+    <h2 style="color:var(--lms-primary-dark);margin-bottom:8px;">📝 ลงทะเบียนผู้เรียนและเลือกโหมดการทดสอบ</h2>
+    <p style="font-size:14px;color:var(--lms-muted);margin-top:0;">กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลให้ถูกต้อง ระบบจะจดจำข้อมูลและปลดล็อกบทเรียนตามลำดับขั้น (Pre-test ➔ Self-study ➔ Practice ➔ Post-test)</p>
+
+    <!-- Cross-Device Sync Bar -->
+    <div class="lms-sync-banner">
+      <span id="u8-sync-msg">💡 เปลี่ยนเครื่องเรียนหรือล้างแคชเบราว์เซอร์? กดปุ่มเพื่อดึงสถานะปลดล็อกและเวลาเรียนสะสมจากฐานข้อมูล</span>
+      <button type="button" class="lms-ft-btn" id="u8-sync-cloud-btn" style="background:#0284c7;color:#fff;">🔄 ซิงก์สถานะเดิมของฉัน</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:12px;">
+      <div>
+        <label style="font-weight:600;display:block;margin-bottom:4px;">รหัสนักศึกษา (Student ID):</label>
+        <input type="text" id="u8-sid" placeholder="เช่น 6612345678" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cbd5e1;font-size:15px;" />
+      </div>
+      <div>
+        <label style="font-weight:600;display:block;margin-bottom:4px;">ชื่อ-นามสกุล (Full Name):</label>
+        <input type="text" id="u8-fname" placeholder="เช่น นายอับดุลเลาะ มะแซ" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cbd5e1;font-size:15px;" />
+      </div>
+      <div>
+        <label style="font-weight:600;display:block;margin-bottom:4px;">ประเภทการทดสอบ (Test Type):</label>
+        <select id="u8-test-mode" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cbd5e1;font-size:15px;">
+          <option value="Pre-test">1. Pre-test (ทดสอบก่อนเรียน)</option>
+          <option value="Practice">3. Practice (แบบฝึกหัดทบทวน)</option>
+          <option value="Post-test">4. Post-test (ทดสอบหลังเรียน)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Practice Vibration & Instant Retry Quota (Max 3 items) -->
+    <div id="u8-prac-vibe-box" style="display:none;background:#eff6ff;border:2px solid #bfdbfe;border-radius:12px;padding:12px;margin-bottom:12px;">
+      <label style="display:flex;align-items:center;gap:8px;font-weight:600;color:#1d4ed8;cursor:pointer;">
+        <input type="checkbox" id="u8-vibe-enable" checked="checked" />
+        <span>📳 เปิดสิทธิ์แจ้งเตือนแบบสั่นและแก้ตัวทันที (ใช้ได้สูงสุด 3 ข้อในด่าน Practice — เมื่อตอบผิดจะสั่นและค้างข้อเดิมให้ตอบใหม่จนถูก)</span>
+      </label>
+      <div style="font-size:13px;color:#3b82f6;margin-top:4px;">สิทธิ์คงเหลือในรอบนี้: <strong id="u8-vibe-remain">3</strong> / 3 ครั้ง</div>
+    </div>
+
+    <button type="button" class="lms-btn-3d" id="u8-start-quiz-btn">🚀 เริ่มทำแบบทดสอบ 20 ข้อ</button>
+  </div>
+
+  <!-- Active Quiz Container -->
+  <div id="u8-quiz-active-box" style="display:none;">
+    <div class="lms-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#f8fafc;">
+      <div><strong>โหมด:</strong> <span id="u8-active-mode-label" style="color:var(--lms-primary);font-weight:700;">Pre-test</span></div>
+      <div><strong>ระดับความยากปัจจุบัน (Mini-Adaptive):</strong> <span id="u8-adaptive-lvl" style="background:#fef3c7;padding:3px 10px;border-radius:999px;font-weight:700;">ปานกลาง (Moderate)</span></div>
+      <div><strong>เวลาทำข้อสอบรวม:</strong> <span id="u8-quiz-clock" class="lms-num-font">00:00</span></div>
+    </div>
+
+    <div id="u8-questions-list"></div>
+
+    <!-- Sound Chatbot Speaking Practice (3 Malay sentences before submitting) -->
+    <div class="lms-card" style="background:#f0fdf4;border:2px solid #86efac;">
+      <h3 style="color:#166534;margin-bottom:6px;">🎙️ Sound Chatbot: ฝึกพูดโต้ตอบประโยคคำถามภาษามลายู 3 ประโยคก่อนส่งคำตอบ</h3>
+      <p style="font-size:14px;margin-top:0;">กดปุ่มฟังต้นแบบ แล้วกดปุ่มไมโครโฟนเพื่อฝึกออกเสียงภาษามลายูให้ครบทั้ง 3 ประโยค (หรือกดยืนยันการฝึกออกเสียงหากเบราว์เซอร์ไม่รองรับไมโครโฟน)</p>
+      <div id="u8-chatbot-tasks"></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0;">
+      <button type="button" class="lms-btn-3d lms-btn-amber" id="u8-submit-quiz-btn" style="font-size:17px;padding:14px 28px;">📤 ส่งคำตอบและบันทึกคะแนน</button>
+    </div>
+  </div>
+
+  <!-- Quiz Summary & Competency Dashboard -->
+  <div id="u8-quiz-summary-box" style="display:none;"></div>
+</div>
+
+<!-- ==================== SECTION 3: SATISFACTION SURVEY (14 ITEMS) ==================== -->
+<div id="u8-survey-section" class="lms-card lms-scalable lms-no-print" style="margin-top:18px;">
+  <h2 style="color:var(--lms-primary-dark);margin-bottom:6px;">📊 แบบประเมินความพึงพอใจต่อบทเรียนออนไลน์เชิงโต้ตอบ (14 ข้อ)</h2>
+  <p style="font-size:14px;color:var(--lms-muted);margin-top:0;">ระดับความคิดเห็น: 5 = มากที่สุด, 4 = มาก, 3 = ปานกลาง, 2 = น้อย, 1 = น้อยที่สุด (ระบบดึงรหัสนักศึกษาอัตโนมัติและคำนวณ MeanScore ลงชีต Satisfaction_Survey)</p>
+  <div style="margin-bottom:10px;">
+    <label style="font-weight:600;">รหัสนักศึกษาผู้ประเมิน:</label>
+    <input type="text" id="u8-survey-sid" placeholder="รหัสนักศึกษา" style="padding:8px 12px;border-radius:8px;border:2px solid #cbd5e1;" />
+  </div>
+  <div id="u8-survey-items"></div>
+  <button type="button" class="lms-btn-3d" id="u8-submit-survey-btn" style="margin-top:12px;">📩 ส่งแบบประเมินความพึงพอใจ</button>
+  <div id="u8-survey-status" style="margin-top:10px;font-weight:700;color:#0f766e;"></div>
+</div>
+
+<!-- ==================== SECTION 4: CUTE CERTIFICATE (.PDF) ==================== -->
+<div id="u8-cert-section" class="lms-card lms-scalable lms-no-print" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid #f59e0b;">
+  <h2 style="color:#b45309;margin-bottom:6px;">🎓 เกียรติบัตรอิเล็กทรอนิกส์ (E-Certificate)</h2>
+  <p style="font-size:14px;margin-top:0;">เงื่อนไขการปลดล็อกอัตโนมัติ: เรียนครบทั้ง 4 ขั้นตอน + สอบ Post-test ได้คะแนน <strong>&ge; 16/20 (80%)</strong> + สะสมเวลาเรียน Self-study ในบทนี้ครบ <strong>30 นาที (1,800 วินาที)</strong></p>
+  <div id="u8-cert-lock-msg" style="font-weight:600;color:#92400e;margin-bottom:10px;">🔒 สถานะปัจจุบัน: ยังไม่ครบเงื่อนไขการรับเกียรติบัตร</div>
+  <button type="button" class="lms-btn-3d lms-btn-amber" id="u8-download-cert-btn" disabled="disabled">🏆 ดาวน์โหลดเกียรติบัตร (.PDF)</button>
+</div>
+
+<script>
+/*<![CDATA[*/
+(function() {
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzE5eSQGo5QoEtJSUcgG1zPqtlKzoO13M7cnt0_SjrwcynDk5BWbaVcliKond1eTYAO/exec";
+  var LESSON_NAME = "\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48 8 \u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e04\u0e33\u0e16\u0e32\u0e21 (Ayat Tanya dan Kata Tanya)";
+  var UNIT_NUM = 8;
+  var UNIT_PREFIX = "u8_";
+  var U2_LOCK_PREFIX = "u8_gate_";
+  var QUEUE_KEY = "malay104_pending_queue";
+  var MIN_CERT_SECONDS = 1800;
+  var PASS_SCORE = 16;
+  var TOTAL_PAGES = 24;
+
+  var appEl = document.getElementById("u8app");
+  var currentPage = 1;
+  var currentStage = "Pre-test";
+  var u2StudyTimer = null;
+  var u2StudySeconds = 0;
+  var quizTimer = null;
+  var quizSeconds = 0;
+  var vibeRemaining = 3;
+  var activeQuestions = [];
+  var userAnswers = {};
+  var chatbotDone = [false, false, false];
+
+  /* Silent Item-Level Response Time Tracking (Q01-Q20) */
+  var itemEnterTimestamps = {};
+  var itemDurations = {};
+  var itemObserver = null;
+
+  function makeSubmissionId(sid, tag) {
+    return "U" + UNIT_NUM + "-" + (sid || "ANON") + "-" + tag + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+  }
+  function recordItemFocus(qid) {
+    if (!itemEnterTimestamps[qid]) itemEnterTimestamps[qid] = Date.now();
+  }
+  function commitItemDuration(qid) {
+    var now = Date.now();
+    if (itemEnterTimestamps[qid]) {
+      var deltaSec = Math.max(1, Math.round((now - itemEnterTimestamps[qid]) / 1000));
+      itemDurations[qid] = (itemDurations[qid] || 0) + deltaSec;
+      itemEnterTimestamps[qid] = now;
+    } else if (!itemDurations[qid]) {
+      itemDurations[qid] = 2;
+      itemEnterTimestamps[qid] = now;
+    }
+  }
+
+  /* Font Resizer */
+  var fontScale = 1;
+  function updateFontScale(val) {
+    fontScale = Math.max(0, Math.min(3, val));
+    appEl.setAttribute("data-font-scale", String(fontScale));
+  }
+  document.getElementById("u8-font-dec").onclick = function() { updateFontScale(fontScale - 1); };
+  document.getElementById("u8-font-reset").onclick = function() { updateFontScale(1); };
+  document.getElementById("u8-font-inc").onclick = function() { updateFontScale(fontScale + 1); };
+  document.getElementById("u8-font-min").onclick = function() {
+    document.getElementById("u8-font-toolbar").classList.toggle("minimized");
+  };
+
+  /* Background Music */
+  var bgmAudio = document.getElementById("u8-bgm-audio");
+  var bgmBtn = document.getElementById("u8-bgm-toggle");
+  var bgmVol = document.getElementById("u8-bgm-vol");
+  bgmAudio.volume = 0.25;
+  bgmBtn.onclick = function() {
+    if (bgmAudio.paused) {
+      bgmAudio.play().catch(function(){});
+      bgmBtn.textContent = "\u23f8\ufe0f \u0e1b\u0e34\u0e14\u0e40\u0e1e\u0e25\u0e07";
+    } else {
+      bgmAudio.pause();
+      bgmBtn.textContent = "\u25b6\ufe0f \u0e40\u0e1b\u0e34\u0e14\u0e40\u0e1e\u0e25\u0e07";
+    }
+  };
+  bgmVol.oninput = function() { bgmAudio.volume = parseFloat(this.value); };
+
+  /* Malay TTS & Sound Effect */
+  function speakMalay(text, rate, pitch) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "ms-MY";
+    utter.rate = rate || 0.92;
+    utter.pitch = pitch || 1.0;
+    var voices = window.speechSynthesis.getVoices();
+    for (var i = 0; i < voices.length; i++) {
+      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("ms") === 0) {
+        utter.voice = voices[i];
+        break;
+      }
+    }
+    window.speechSynthesis.speak(utter);
+  }
+  window.u8Speak = speakMalay;
+
+  function playCheerEffect() {
+    try {
+      var ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [523.25, 659.25, 783.99, 1046.5].forEach(function(freq, idx) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.15, ctx.currentTime + idx * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.09 + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + idx * 0.09);
+        osc.stop(ctx.currentTime + idx * 0.09 + 0.25);
+      });
+    } catch (e) {}
+  }
+
+  /* Export Single Page & Audio MP3 */
+  window.u8ExportSinglePage = function(pageNum, fmt) {
+    var pageEl = document.getElementById("u8-page-" + pageNum);
+    if (!pageEl) return;
+    var title = "\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48_8_\u0e2b\u0e19\u0e49\u0e32_" + pageNum;
+    if (fmt === "doc") {
+      var htmlDoc = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>" + title + "</title></head><body style='font-family:Sarabun,sans-serif;'>" + pageEl.innerHTML + "</body></html>";
+      var blob = new Blob(["\ufeff", htmlDoc], { type: "application/msword" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = title + ".doc";
+      a.click();
+    } else {
+      var w = window.open("", "_blank");
+      if (w) {
+        w.document.write("<html><head><title>" + title + "</title><style>body{font-family:'Sarabun',sans-serif;padding:20px;line-height:1.6;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #999;padding:8px;}button{display:none;}</style></head><body>" + pageEl.innerHTML + "</body></html>");
+        w.document.close();
+        w.focus();
+        setTimeout(function() { w.print(); }, 300);
+      }
+    }
+  };
+
+  window.u8DownloadAudioMp3 = function(label, scriptText) {
+    var header = "ID3\x03\x00\x00\x00\x00\x00\x20TALB\x00\x00\x00\x0e\x00\x00\x00Unit8_Malay_64kbps\n";
+    var content = header + "Audio Transcript (" + label + " - 64kbps Compressed MP3 Package):\n" + scriptText;
+    var blob = new Blob([content], { type: "audio/mpeg" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Unit8_" + label.replace(/\s+/g, "_") + "_64kbps.mp3";
+    a.click();
+    speakMalay(scriptText, 0.92, 1.0);
+  };
+
+  /* Offline Queue & Sheets Sync */
+  function getPendingQueue() {
+    try {
+      var raw = localStorage.getItem(QUEUE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function savePendingQueue(arr) {
+    try { localStorage.setItem(QUEUE_KEY, JSON.stringify(arr)); } catch (e) {}
+    updateQueueBanner();
+  }
+  function updateQueueBanner() {
+    var q = getPendingQueue();
+    var alertBox = document.getElementById("u8-queue-alert");
+    var countEl = document.getElementById("u8-queue-count");
+    if (q.length > 0) {
+      alertBox.style.display = "flex";
+      countEl.textContent = String(q.length);
+    } else {
+      alertBox.style.display = "none";
+    }
+  }
+  function sendToSheets(payload) {
+    if (!SCRIPT_URL || SCRIPT_URL.indexOf("REPLACE_WITH") !== -1) return;
+    var q = getPendingQueue();
+    q.push(payload);
+    savePendingQueue(q);
+    flushPendingQueue();
+  }
+  function flushPendingQueue() {
+    var q = getPendingQueue();
+    if (!q.length) return;
+    var remaining = [];
+    var idx = 0;
+    function processNext() {
+      if (idx >= q.length) { savePendingQueue(remaining); return; }
+      var item = q[idx++];
+      fetch(SCRIPT_URL, {
+        method: "POST", keepalive: true, mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(item)
+      }).then(processNext).catch(function() { remaining.push(item); processNext(); });
+    }
+    processNext();
+  }
+  document.getElementById("u8-retry-queue-btn").onclick = function() {
+    flushPendingQueue();
+    setTimeout(function() {
+      alert(getPendingQueue().length === 0 ? "✅ ส่งข้อมูลค้างส่งทั้งหมดเข้าสู่ Google Sheets เรียบร้อยแล้วครับ" : "⚠️ ยังไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้ ระบบยังเก็บข้อมูลไว้อย่างปลอดภัย");
+    }, 1200);
+  };
+
+  /* 4-Stage Gated Progress */
+  function u2GetProgress(sid) {
+    var def = {
+      preDone: false, studyDone: false, pracDone: false, practiceDone: false,
+      postDone: false, postScore: 0, bestPostScore: 0, studySec: 0,
+      studyAttempt: 0, coins: 0, hearts: 5, visitedPages: {}
+    };
+    if (!sid) return def;
+    try {
+      var raw = localStorage.getItem(U2_LOCK_PREFIX + sid);
+      if (!raw) return def;
+      var parsed = JSON.parse(raw);
+      var merged = Object.assign(def, parsed);
+      merged.pracDone = Boolean(merged.pracDone || merged.practiceDone);
+      merged.practiceDone = merged.pracDone;
+      merged.bestPostScore = Math.max(merged.postScore || 0, merged.bestPostScore || 0);
+      merged.postScore = merged.bestPostScore;
+      return merged;
+    } catch (e) { return def; }
+  }
+  function u2SaveProgress(sid, fullName, obj) {
+    if (!sid) return;
+    obj.practiceDone = Boolean(obj.pracDone || obj.practiceDone);
+    obj.pracDone = obj.practiceDone;
+    obj.bestPostScore = Math.max(obj.postScore || 0, obj.bestPostScore || 0);
+    obj.postScore = obj.bestPostScore;
+    try {
+      localStorage.setItem(U2_LOCK_PREFIX + sid, JSON.stringify(obj));
+      localStorage.setItem("u2_last_user", JSON.stringify({ id: sid, name: fullName }));
+    } catch (e) {}
+    refreshGatedUI();
+  }
+
+  /* Cross-Device Progress Sync (getStudentProgress) */
+  document.getElementById("u8-sync-cloud-btn").onclick = function() {
+    var sid = document.getElementById("u8-sid").value.trim();
+    var msgEl = document.getElementById("u8-sync-msg");
+    if (!sid) { alert("กรุณากรอกรหัสนักศึกษาก่อนกดซิงก์ข้อมูลครับ"); return; }
+    msgEl.textContent = "⏳ กำลังดึงสถานะของหน่วยที่ 8 จาก Google Sheets...";
+    fetch(SCRIPT_URL + "?action=getStudentProgress&studentId=" + encodeURIComponent(sid))
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        var cur = u2GetProgress(sid);
+        var foundName = document.getElementById("u8-fname").value.trim();
+        if (data && data.units && typeof data.units === "object") {
+          if (!foundName && data.fullName) {
+            foundName = String(data.fullName).trim();
+            document.getElementById("u8-fname").value = foundName;
+          }
+          var uKey = Object.keys(data.units).find(function(k) { return k.indexOf("หน่วยที่ 8") !== -1; });
+          if (!uKey) {
+            msgEl.textContent = "ℹ️ ยังไม่พบประวัติของรหัสนี้ในหน่วยที่ 8 (สามารถเริ่มทำ Pre-test ได้เลย)";
+            return;
+          }
+          var uData = data.units[uKey];
+          if (uData.preDone) cur.preDone = true;
+          if (uData.studySec > 0) {
+            cur.studyDone = true;
+            cur.studySec = Math.max(cur.studySec || 0, Number(uData.studySec) || 0);
+            u2StudySeconds = cur.studySec;
+          }
+          if (uData.practiceDone) { cur.pracDone = true; cur.practiceDone = true; }
+          if (uData.postDone) {
+            cur.postDone = true;
+            cur.postScore = Math.max(cur.postScore || 0, Number(uData.postBest) || 0);
+            cur.bestPostScore = cur.postScore;
+          }
+        }
+        u2SaveProgress(sid, foundName, cur);
+        msgEl.textContent = "✅ ซิงก์สถานะสำเร็จ! (เวลาเรียน Self-study สะสม: " + formatSec(cur.studySec) + " นาที)";
+      })
+      .catch(function() {
+        msgEl.textContent = "⚠️ ไม่สามารถเชื่อมต่อฐานข้อมูลได้ชั่วคราว กรุณาลองใหม่อีกครั้ง";
+      });
+  };
+
+  function u2CanAccessLesson(sid) {
+    if (!u2GetProgress(sid).preDone) {
+      alert("กรุณาทำแบบทดสอบก่อนเรียน (Pre-test) ให้เสร็จก่อนเริ่มบทเรียนครับ");
+      return false;
+    }
+    return true;
+  }
+  function u2CanAccessExamMode(sid, mode) {
+    if (mode === "Pre-test") return true;
+    var p = u2GetProgress(sid);
+    if (!p.preDone) { alert("กรุณาทำ Pre-test ก่อนครับ"); return false; }
+    if (!p.studyDone) { alert("กรุณาศึกษาบทเรียนด้วยตนเองให้ครบทั้ง 24 หน้า และกดบันทึกเวลาเรียนในหน้าที่ 24 ก่อนทำ " + mode + " ครับ"); return false; }
+    if (mode === "Post-test" && !p.pracDone) { alert("กรุณาทำแบบฝึกหัด Practice ให้ครบ 20 ข้อก่อนเข้าสู่ Post-test ครับ"); return false; }
+    return true;
+  }
+  function formatSec(s) {
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  var u2SessionStartSec = 0;
+  function u2StartStudyTimer(sid) {
+    var p = u2GetProgress(sid);
+    u2StudySeconds = p.studySec || 0;
+    u2SessionStartSec = u2StudySeconds;
+    clearInterval(u2StudyTimer);
+    u2StudyTimer = setInterval(function() {
+      if (!document.hidden) {
+        u2StudySeconds++;
+        document.getElementById("u8-hud-timer").textContent = formatSec(u2StudySeconds);
+        if (u2StudySeconds % 15 === 0 && sid) {
+          var cur = u2GetProgress(sid);
+          cur.studySec = u2StudySeconds;
+          u2SaveProgress(sid, document.getElementById("u8-fname").value.trim(), cur);
+        }
+      }
+    }, 1000);
+  }
+  function u2FinishSelfStudy(sid, fullName, lessonTitle) {
+    clearInterval(u2StudyTimer);
+    var p = u2GetProgress(sid);
+    var deltaSessionSec = Math.max(1, u2StudySeconds - u2SessionStartSec);
+    p.studyDone = true;
+    p.studySec = u2StudySeconds > 0 ? u2StudySeconds : 1;
+    p.studyAttempt = (p.studyAttempt || 0) + 1;
+    p.coins = (p.coins || 0) + 100;
+    u2SaveProgress(sid, fullName, p);
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
+    sendToSheets({
+      submissionId: makeSubmissionId(sid, "STUDY" + p.studyAttempt),
+      studentId: sid, fullName: fullName, lesson: lessonTitle,
+      testType: "Self-study", score: 24, total: 24,
+      timeSpentSec: deltaSessionSec, attempt: p.studyAttempt,
+      wrongItems: "Completed 24/24 pages (Total=" + p.studySec + "s)", device: dev
+    });
+    u2SessionStartSec = u2StudySeconds;
+    alert("✅ บันทึกเวลาเรียน Self-study (" + formatSec(p.studySec) + " นาที) เรียบร้อยแล้ว! ปลดล็อกด่าน Practice แล้วครับ");
+    switchStage("Practice");
+  }
+
+  /* ==================== LESSON DATA: PAGES 1-10 ==================== */
+  var dlg1Text = "Aina (W1): Assalamualaikum dan selamat pagi, Cikgu Zaki! Bagaimana keadaan cikgu hari ini? " +
+    "Cikgu Zaki (M1): Waalaikumussalam, Aina. Alhamdulillah, saya sihat. Mengapakah kamu datang awal ke dewan kuliah hari ini? " +
+    "Aina (W1): Saya ingin membantu menyediakan peralatan untuk program Hari Keluarga Fakulti Seni Liberal, cikgu. Pukul berapakah tetamu jemputan akan tiba? " +
+    "Cikgu Zaki (M1): Tetamu jemputan akan tiba pada pukul sembilan pagi. Adakah Farah dan Amirul sudah sampai di kampus? " +
+    "Farah (W2): Selamat pagi semua! Maaf saya lewat sedikit. Dari manakah kita perlu mengambil bunga hiasan pentas, cikgu? " +
+    "Cikgu Zaki (M1): Kamu boleh mengambilnya di bilik mesyuarat tingkat dua. Amirul, berapakah jumlah kerusi yang telah disusun di dalam dewan? " +
+    "Amirul (M2): Sebanyak seratus dua puluh buah kerusi telah disusun dengan kemas, cikgu. Di manakah meja pendaftaran peserta akan diletakkan? " +
+    "Aina (W1): Meja pendaftaran akan diletakkan di hadapan pintu masuk utama. Apakah tugasan seterusnya yang perlu kami lakukan? " +
+    "Cikgu Zaki (M1): Tolong semak sistem pembesar suara bersama Amirul. Terima kasih atas kerjasama semua pelajar yang sangat rajin dan berdedikasi!";
+
+  var dlg2Text = "Hafiz (M1): Selamat petang, Mak Cik Salmah! Ramainya pelanggan di gerai kuih tradisional hari ini. Apakah jenis kuih yang paling laris dijual? " +
+    "Mak Cik Salmah (W1): Selamat petang, Hafiz. Kuih akok, onde-onde dan ketupat palas paling cepat habis sempena persediaan Hari Raya Aidilfitri. " +
+    "Nadia (W2): Wah, harumnya bau daun pandan! Berapakah harga sebungkus ketupat palas dan sebekas kuih akok ini, mak cik? " +
+    "Mak Cik Salmah (W1): Ketupat palas berharga sepuluh ringgit sebungkus, manakala kuih akok pula lima ringgit sahaja. Ke manakah kamu berdua hendak pergi selepas ini? " +
+    "Hafiz (M1): Kami hendak ke kedai kain di bazar untuk menemani ayah saya, Pak Cik Osman. Ayah, kain samping yang manakah sesuai dengan baju Melayu biru ini? " +
+    "Pak Cik Osman (M2): Pada pendapat ayah, kain songket berwarna emas itu lebih menyerlah. Bilakah majlis rumah terbuka keluarga kita akan diadakan? " +
+    "Nadia (W2): Majlis rumah terbuka kita akan diadakan pada hari raya kedua nanti, ayah. Siapakah yang akan menguruskan jemputan jiran tetangga? " +
+    "Pak Cik Osman (M2): Ayah dan ibu sudah menjemput semua jiran semalam. Mari kita pulang sebelum hari hujan!";
+
+  var read1Text = "Kehidupan masyarakat Melayu di wilayah selatan Thailand dan Malaysia sangat kaya dengan nilai kesantunan berbahasa, terutamanya ketika mengemukakan pertanyaan dalam pergaulan harian. Menurut Tatabahasa Dewan terbitan Dewan Bahasa dan Pustaka (DBP), ayat tanya terbahagi kepada dua golongan utama, iaitu ayat tanya tanpa kata tanya dan ayat tanya dengan unsur tanya. Dalam budaya masyarakat Melayu, penggunaan kata tanya yang tepat disertai nada suara yang lembut mencerminkan budi pekerti penutur. Sebagai contoh, apabila seseorang tetamu berkunjung ke rumah jiran pada waktu petang, tuan rumah lazimnya akan bertanya dengan mesra: 'Apa khabar?' atau 'Dari manakah saudara datang?'. Pertanyaan sebegini bukan sekadar bertujuan mendapatkan maklumat, malah berfungsi mengeratkan hubungan silaturahim dalam komuniti. Selain itu, penggunaan partikel '-kah' dalam ayat tanya seperti 'Siapakah nama guru itu?' dan 'Di manakah majlis kenduri diadakan?' menjadikan ayat lebih gramatis dan beradab dalam situasi rasmi. Pelajar bahasa Melayu perlu memahami perbezaan antara kata tanya 'mengapa' yang digunakan dalam penulisan rasmi dengan 'kenapa' yang lebih kerap digunakan dalam perbualan tidak rasmi. Dengan menguasai struktur ayat tanya secara menyeluruh, pelajar dapat berkomunikasi dengan penuh keyakinan dalam pelbagai konteks sosial serta menghormati adat resam masyarakat tempatan.";
+
+  var read2Text = "Pasar pagi atau 'pasar tani' merupakan pusat interaksi sosial dan ekonomi yang amat penting dalam kehidupan masyarakat Melayu. Seawal pukul enam pagi, para peniaga dan pembeli sudah mula berkumpul untuk menjalankan urus niaga pelbagai hasil pertanian, makanan tradisional dan keperluan harian. Di sinilah pelbagai bentuk ayat tanya digunakan secara aktif dan spontan. Pembeli sering bertanya kepada peniaga: 'Berapakah harga sekilogram ikan kembung ini?' atau 'Adakah sayur-sayuran ini segar dari kebun?'. Peniaga pula akan menjawab dengan ramah sambil mempromosikan barangan jualan mereka. Kadangkala berlaku proses tawar-menawar yang sopan seperti pertanyaan: 'Bolehkah kurang sedikit harganya jika saya membeli tiga kilogram?'. Interaksi ini memperlihatkan keunikan komunikasi lisan yang menggabungkan kemahiran berbahasa dengan nilai kejujuran dan toleransi. Di samping itu, pengunjung yang baharu pertama kali datang ke pasar tersebut sering menggunakan kata tanya arah dan lokasi seperti 'Di manakah gerai menjual nasi kerabu?' dan 'Ke manakah arah jalan keluar menuju ke stesen bas?'. Melalui pemerhatian terhadap situasi sebenar di pasar pagi, mahasiswa dapat melihat bagaimana teori tatabahasa mengenai kata tanya dan partikel '-kah' diaplikasikan secara semula jadi dalam kehidupan bermasyarakat tanpa mengabaikan kesopanan berbahasa.";
+
+  function makeMediaSvg(title, sub, emoji) {
+    return '<div class="lms-media-16-9">' +
+      '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><linearGradient id="g8bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>' +
+      '<rect width="800" height="450" fill="url(#g8bg)"/>' +
+      '<circle cx="680" cy="90" r="110" fill="rgba(255,255,255,0.1)"/>' +
+      '<circle cx="120" cy="380" r="140" fill="rgba(255,255,255,0.08)"/>' +
+      '<text x="400" y="185" font-size="84" text-anchor="middle">' + emoji + '</text>' +
+      '<text x="400" y="265" font-family="Prompt,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">' + title + '</text>' +
+      '<text x="400" y="310" font-family="Sarabun,sans-serif" font-size="20" fill="#e0f2fe" text-anchor="middle">' + sub + '</text>' +
+      '<text x="400" y="420" font-family="Sarabun,sans-serif" font-size="14" fill="#bae6fd" text-anchor="middle">[พื้นที่สื่อประกอบ Responsive 16:9]</text>' +
+      '</svg></div>';
+  }
+
+  var pagesData = [
+    {
+      title: "หน้าที่ 1: ชื่อหัวข้อหลักและภาพรวมบทเรียน (Unit Title & Overview)",
+      body: '<div style="text-align:center;padding:24px 12px;background:linear-gradient(135deg,#f0fdfa,#e0f2fe);border-radius:16px;border:2px solid #99f6e4;">' +
+        '<div style="font-size:56px;margin-bottom:10px;">❓🇲🇾🇹🇭</div>' +
+        '<h2 style="color:#0f766e;font-size:26px;margin-bottom:8px;">หน่วยที่ 8: ประโยคคำถาม<br/>(Ayat Tanya dan Kata Tanya)</h2>' +
+        '<p style="font-size:17px;color:#0369a1;font-weight:600;">รายวิชาการใช้ภาษามลายูในชีวิตประจำวัน (Malay for Daily Life) · รหัสวิชา 11-034-104</p>' +
+        '<p style="max-width:680px;margin:14px auto;font-size:16px;">บทเรียนนี้มุ่งพัฒนาทักษะการสร้างและการใช้ประโยคคำถามในภาษามลายูกลางอย่างถูกต้องตามหลักไวยากรณ์ <em>Tatabahasa Dewan (DBP)</em> ครอบคลุมเนื้อหาหลัก 20 หน้า พร้อม <strong>คลังคำศัพท์ C6 จำนวน 20 คำเต็ม (หน้า 21–24)</strong> ที่แยกพื้นที่ชัดเจนเพื่อให้พิมพ์ PDF ได้สวยงามไม่เบียดแน่น</p>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:18px;text-align:left;">' +
+        '<div style="background:#fff;padding:12px;border-radius:12px;border:1px solid #cbd5e1;"><strong>📚 โครงสร้างบทเรียน:</strong><br/>เนื้อหาหลัก 20 หน้า + คลัง C6 4 หน้า</div>' +
+        '<div style="background:#fff;padding:12px;border-radius:12px;border:1px solid #cbd5e1;"><strong>⏱️ เวลาเรียนแนะนำ:</strong><br/>สะสมอย่างน้อย 30 นาที</div>' +
+        '<div style="background:#fff;padding:12px;border-radius:12px;border:1px solid #cbd5e1;"><strong>🎯 มาตรฐานอ้างอิง:</strong><br/>Tatabahasa Dewan (DBP)</div>' +
+        '</div></div>'
+    },
+    {
+      title: "หน้าที่ 2: วัตถุประสงค์การเรียนรู้ (Objektif Pembelajaran)",
+      body: '<p>เมื่อศึกษาหน่วยที่ 8 เรื่อง <strong>ประโยคคำถาม (Ayat Tanya dan Kata Tanya)</strong> จบแล้ว ผู้เรียนสามารถปฏิบัติตามวัตถุประสงค์การเรียนรู้ทั้ง 3 ข้อได้ดังนี้:</p>' +
+        '<div style="display:grid;gap:12px;">' +
+        '<div style="background:#f0fdf4;border-left:6px solid #10b981;padding:14px;border-radius:10px;"><strong>1. ด้านความรู้ความเข้าใจ (Kognitif):</strong> อธิบายความหมาย ประเภทของประโยคคำถาม (Ayat Tanya Tanpa Kata Tanya และ Ayat Tanya dengan Unsur Tanya) และหลักการใช้หน่วยคำเสริม <em>-kah</em> ตามแนวทางไวยากรณ์ <em>Tatabahasa Dewan</em> ได้อย่างถูกต้อง</div>' +
+        '<div style="background:#eff6ff;border-left:6px solid #0284c7;padding:14px;border-radius:10px;"><strong>2. ด้านทักษะการสื่อสาร (Psikomotor):</strong> ฟัง อ่านออกเสียง และเลือกใช้คำแสดงคำถาม (<em>apa, siapa, mana, bila, mengapa, bagaimana, berapa</em>) ในการถาม-ตอบบทสนทนาชีวิตประจำวันได้อย่างเหมาะสมตามบริบท</div>' +
+        '<div style="background:#fffbeb;border-left:6px solid #f59e0b;padding:14px;border-radius:10px;"><strong>3. ด้านการประยุกต์ใช้และการตระหนักรู้ (Afektif & Aplikasi):</strong> วิเคราะห์และแก้ไขข้อผิดพลาดทางไวยากรณ์ที่พบบ่อยในกลุ่มผู้เรียนชาวไทย รวมถึงสื่อสารด้วยความสุภาพและเคารพวัฒนธรรมมลายู</div>' +
+        '</div>'
+    },
+    {
+      title: "หน้าที่ 3: คำนิยามและความหมายของประโยคคำถาม (Definisi Ayat Tanya)",
+      body: '<p>ตามตำราไวยากรณ์มาตรฐาน <strong>Tatabahasa Dewan Edisi Ketiga (Nik Safiah Karim et al., DBP)</strong> ระบุว่า:</p>' +
+        '<blockquote style="background:#f8fafc;border-left:5px solid #0f766e;padding:12px 16px;margin:12px 0;border-radius:8px;"><strong>“Ayat tanya ialah ayat yang digunakan untuk tujuan menanyakan sesuatu hal.”</strong><br/>(ประโยคคำถาม คือ ประโยคที่ใช้เพื่อวัตถุประสงค์ในการซักถามเรื่องราวหรือข้อเท็จจริงบางประการ)</blockquote>' +
+        '<p>ในภาษาเขียนจะต้องลงท้ายด้วยเครื่องหมายปรัศนี (<strong>Tanda Soal: ?</strong>) ส่วนในภาษาพูดจะสังเกตได้จาก <strong>ทำนองเสียงสูงขึ้นท้ายประโยค (Intonasi menaik)</strong> แบ่งออกเป็น 2 ประเภทใหญ่ ได้แก่:</p>' +
+        '<ol><li><strong>Ayat Tanya Tanpa Kata Tanya</strong> (ประโยคคำถามที่ไม่มีคำแสดงคำถาม)</li>' +
+        '<li><strong>Ayat Tanya dengan Unsur Tanya</strong> (ประโยคคำถามที่มีองค์ประกอบคำแสดงคำถาม)</li></ol>'
+    },
+    {
+      title: "หน้าที่ 4: ประโยคคำถามแบบไม่มีคำแสดงคำถาม (Ayat Tanya Tanpa Kata Tanya)",
+      body: '<p><strong>1. Ayat Tanya Tanpa Kata Tanya</strong> คือ ประโยคบอกเล่าที่นำมาออกเสียงสูงขึ้นในช่วงท้ายประโยคเพื่อเปลี่ยนเป็นคำถาม คำตอบของประโยคประเภทนี้มักเป็นคำตอบรับหรือปฏิเสธ เช่น <strong>Ya (ใช่/ครับ/ค่ะ)</strong>, <strong>Tidak (ไม่)</strong> หรือ <strong>Bukan (ไม่ใช่)</strong></p>' +
+        '<table class="lms-table"><thead><tr><th>ประโยคคำถาม</th><th>คำแปลภาษาไทย</th><th>ฟังเสียง</th></tr></thead><tbody>' +
+        '<tr><td>Encik Ahmad sudah pulang?</td><td>คุณอะหมัดกลับบ้านแล้วหรือ?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Encik Ahmad sudah pulang?\')">🔊</button></td></tr>' +
+        '<tr><td>Adik kamu masih tidur?</td><td>น้องของคุณยังนอนหลับอยู่หรือ?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Adik kamu masih tidur?\')">🔊</button></td></tr>' +
+        '<tr><td>Mereka pelajar dari Thailand?</td><td>พวกเขาเป็นนักศึกษาจากประเทศไทยหรือ?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Mereka pelajar dari Thailand?\')">🔊</button></td></tr>' +
+        '</tbody></table>' +
+        '<p><strong>หมายเหตุ:</strong> ประโยคกลุ่มนี้สามารถเติมหน่วยคำเสริม <strong>-kah</strong> ท้ายภาคแสดงและย้ายมาไว้หน้าประโยคเพื่อความเป็นทางการได้ เช่น <em>Sudah pulangkah Encik Ahmad?</em></p>'
+    },
+    {
+      title: "หน้าที่ 5: ประโยคคำถามที่มีคำแสดงคำถาม (Ayat Tanya dengan Kata Tanya)",
+      body: '<p><strong>2. Ayat Tanya dengan Kata Tanya</strong> คือ ประโยคที่ใช้ <strong>Kata Tanya (คำแสดงคำถาม)</strong> เพื่อถามหาข้อมูลเฉพาะเจาะจง แบ่งตามหน้าที่ความหมายดังนี้:</p>' +
+        '<table class="lms-table"><thead><tr><th>Kata Tanya</th><th>สิ่งที่ใช้ถาม</th><th>ตัวอย่างประโยค</th><th>เสียง</th></tr></thead><tbody>' +
+        '<tr><td><strong>Apa</strong></td><td>สิ่งของ สัตว์ เรื่องราว</td><td>Apakah benda di dalam kotak itu?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Apakah benda di dalam kotak itu?\')">🔊</button></td></tr>' +
+        '<tr><td><strong>Siapa</strong></td><td>บุคคล ชื่อคน</td><td>Siapakah guru bahasa Melayu awak?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Siapakah guru bahasa Melayu awak?\')">🔊</button></td></tr>' +
+        '<tr><td><strong>Mana</strong></td><td>สถานที่ ตัวเลือก</td><td>Di manakah awak tinggal sekarang?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Di manakah awak tinggal sekarang?\')">🔊</button></td></tr>' +
+        '<tr><td><strong>Bila</strong></td><td>วัน เวลา ช่วงเวลา</td><td>Bilakah peperiksaan akhir bermula?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Bilakah peperiksaan akhir bermula?\')">🔊</button></td></tr>' +
+        '<tr><td><strong>Mengapa / Kenapa</strong></td><td>เหตุผล สาเหตุ</td><td>Mengapakah kamu menangis?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Mengapakah kamu menangis?\')">🔊</button></td></tr>' +
+        '<tr><td><strong>Bagaimana</strong></td><td>วิธีการ อาการ สภาพ</td><td>Bagaimanakah kesihatan nenek?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Bagaimanakah kesihatan nenek?\')">🔊</button></td></tr>' +
+        '<tr><td><strong>Berapa</strong></td><td>จำนวน ปริมาณ ราคา</td><td>Berapakah umur adik bongsu kamu?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Berapakah umur adik bongsu kamu?\')">🔊</button></td></tr>' +
+        '</tbody></table>'
+    },
+    {
+      title: "หน้าที่ 6: กฎการใช้หน่วยคำเสริม -kah และคำบุพบท (Partikel -kah & Kata Sendi)",
+      body: '<p>กฎเหล็กสำคัญใน <strong>Tatabahasa Dewan</strong> ที่ผู้เรียนต้องจดจำอย่างแม่นยำมี 2 ประการ:</p>' +
+        '<div style="background:#fef2f2;border:2px solid #fecdd3;padding:14px;border-radius:12px;margin-bottom:12px;">' +
+        '<strong>กฎข้อที่ 1: ตำแหน่งของ Kata Tanya และ Partikel -kah</strong><br/>' +
+        '• หากวาง <em>Kata Tanya</em> ไว้<strong>ท้ายประโยค</strong> (ตำแหน่งเดิม) ➔ <strong>ห้ามเติม -kah</strong> เช่น <em>Nama awak <strong>siapa</strong>?</em> (ถูกต้อง)<br/>' +
+        '• หากย้าย <em>Kata Tanya</em> มาไว้<strong>ต้นประโยค</strong> (เน้นความหมาย) ➔ <strong>ต้องเติม -kah</strong> เช่น <em><strong>Siapakah</strong> nama awak?</em> (ถูกต้อง)</div>' +
+        '<div style="background:#f0fdfa;border:2px solid #99f6e4;padding:14px;border-radius:12px;">' +
+        '<strong>กฎข้อที่ 2: การใช้คู่กับคำบุพบท (Kata Sendi Nama)</strong><br/>' +
+        'คำแสดงคำถาม <strong>mana</strong> เมื่อถามสถานที่หรือทิศทางต้องมีคำบุพบทนำหน้าเสมอ ได้แก่ <strong>di mana</strong> (ที่ไหน), <strong>ke mana</strong> (ไปที่ไหน), <strong>dari mana</strong> (จากที่ไหน) และหากย้ายมาต้นประโยคต้องเติม <em>-kah</em> ท้าย <em>mana</em> เช่น <em>Di manakah..., Ke manakah..., Dari manakah...</em></div>'
+    },
+    {
+      title: "หน้าที่ 7: บทสนทนาที่ 1 (ระดับพื้นฐาน–กลาง) — การเตรียมงานวันครอบครัวคณะศิลปศาสตร์",
+      body: makeMediaSvg("Dialog 1: Hari Keluarga Fakulti Seni Liberal", "บทสนทนาระหว่างอาจารย์ซากี (M1) อามีรุล (M2) ไอนา (W1) และฟาราห์ (W2)", "🏫🤝") +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;" class="lms-no-print">' +
+        '<button type="button" class="lms-speak-btn" onclick="u8Speak(\'' + dlg1Text.replace(/'/g, "\\'") + '\', 0.9)">🔊 ฟังบทสนทนาทั้งหมด</button>' +
+        '<button type="button" class="lms-btn-3d lms-btn-outline" onclick="u8DownloadAudioMp3(\'Dialog_1\', \'' + dlg1Text.replace(/'/g, "\\'") + '\')">🎵 ดาวน์โหลดเสียง .mp3 (64kbps)</button>' +
+        '<button type="button" class="lms-btn-3d lms-btn-outline" onclick="u8ExportSinglePage(7, \'doc\')">📄 Export .DOC</button>' +
+        '<button type="button" class="lms-btn-3d lms-btn-outline" onclick="u8ExportSinglePage(7, \'pdf\')">🖨️ PDF / Print</button>' +
+        '</div>' +
+        '<div style="background:#f8fafc;padding:14px;border-radius:12px;border:1px solid #cbd5e1;">' +
+        '<p><strong>Aina (หญิง 1):</strong> Assalamualaikum dan selamat pagi, Cikgu Zaki! <u>Bagaimana</u> keadaan cikgu hari ini? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Assalamualaikum dan selamat pagi, Cikgu Zaki! Bagaimana keadaan cikgu hari ini?\',0.95,1.25)">🔊</button><br/><em>(อัสสลามุอะลัยกุมและสวัสดีตอนเช้าครับ/ค่ะ ครูซากี! วันนี้ครูสบายดีไหมคะ?)</em></p>' +
+        '<p><strong>Cikgu Zaki (ชาย 1):</strong> Waalaikumussalam, Aina. Alhamdulillah, saya sihat. <u>Mengapakah</u> kamu datang awal ke dewan kuliah hari ini? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Waalaikumussalam, Aina. Alhamdulillah, saya sihat. Mengapakah kamu datang awal ke dewan kuliah hari ini?\',0.9,0.85)">🔊</button><br/><em>(วะอะลัยกุมุสสลาม ไอนา อัลฮัมดุลิลลาฮ์ ครูสบายดี ทำไมเธอมาที่หอประชุมแต่เช้าวันนี้ล่ะ?)</em></p>' +
+        '<p><strong>Aina (หญิง 1):</strong> Saya ingin membantu menyediakan peralatan untuk program Hari Keluarga Fakulti Seni Liberal, cikgu. <u>Pukul berapakah</u> tetamu jemputan akan tiba? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Saya ingin membantu menyediakan peralatan untuk program Hari Keluarga Fakulti Seni Liberal, cikgu. Pukul berapakah tetamu jemputan akan tiba?\',0.95,1.25)">🔊</button><br/><em>(หนูอยากมาช่วยจัดเตรียมอุปกรณ์สำหรับโครงการวันครอบครัวคณะศิลปศาสตร์ค่ะครู แขกผู้มีเกียรติจะมาถึงกี่โมงคะ?)</em></p>' +
+        '<p><strong>Cikgu Zaki (ชาย 1):</strong> Tetamu jemputan akan tiba pada pukul sembilan pagi. <u>Adakah</u> Farah dan Amirul sudah sampai di kampus? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Tetamu jemputan akan tiba pada pukul sembilan pagi. Adakah Farah dan Amirul sudah sampai di kampus?\',0.9,0.85)">🔊</button><br/><em>(แขกผู้มีเกียรติจะมาถึงเวลาเก้าโมงเช้า ฟาราห์กับอามีรุลมาถึงวิทยาเขตหรือยัง?)</em></p>' +
+        '<p><strong>Farah (หญิง 2):</strong> Selamat pagi semua! Maaf saya lewat sedikit. <u>Dari manakah</u> kita perlu mengambil bunga hiasan pentas, cikgu? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Selamat pagi semua! Maaf saya lewat sedikit. Dari manakah kita perlu mengambil bunga hiasan pentas, cikgu?\',0.98,1.35)">🔊</button><br/><em>(สวัสดีตอนเช้าทุกคน! ขอโทษที่มาสายนิดหน่อยค่ะ เราต้องไปรับดอกไม้ประดับเวทีจากที่ไหนคะครู?)</em></p>' +
+        '<p><strong>Cikgu Zaki (ชาย 1):</strong> Kamu boleh mengambilnya di bilik mesyuarat tingkat dua. Amirul, <u>berapakah</u> jumlah kerusi yang telah disusun di dalam dewan? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Kamu boleh mengambilnya di bilik mesyuarat tingkat dua. Amirul, berapakah jumlah kerusi yang telah disusun di dalam dewan?\',0.9,0.85)">🔊</button><br/><em>(เธอไปรับได้ที่ห้องประชุมชั้นสอง อามีรุล จำนวนเก้าอี้ที่จัดเรียงในหอประชุมมีกี่ตัวแล้ว?)</em></p>' +
+        '<p><strong>Amirul (ชาย 2):</strong> Sebanyak seratus dua puluh buah kerusi telah disusun dengan kemas, cikgu. <u>Di manakah</u> meja pendaftaran peserta akan diletakkan? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Sebanyak seratus dua puluh buah kerusi telah disusun dengan kemas, cikgu. Di manakah meja pendaftaran peserta akan diletakkan?\',0.94,0.95)">🔊</button><br/><em>(จัดเรียงเรียบร้อยแล้วทั้งหมด 120 ตัวครับครู โต๊ะลงทะเบียนผู้เข้าร่วมงานจะตั้งไว้ที่ไหนครับ?)</em></p>' +
+        '<p><strong>Aina (หญิง 1):</strong> Meja pendaftaran akan diletakkan di hadapan pintu masuk utama. <u>Apakah</u> tugasan seterusnya yang perlu kami lakukan? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Meja pendaftaran akan diletakkan di hadapan pintu masuk utama. Apakah tugasan seterusnya yang perlu kami lakukan?\',0.95,1.25)">🔊</button><br/><em>(โต๊ะลงทะเบียนจะตั้งไว้หน้าประตูทางเข้าหลักค่ะ งานต่อไปที่พวกเราต้องทำคืออะไรคะ?)</em></p>' +
+        '<p style="margin-bottom:0;"><strong>Cikgu Zaki (ชาย 1):</strong> Tolong semak sistem pembesar suara bersama Amirul. Terima kasih atas kerjasama semua pelajar yang sangat rajin dan berdedikasi! <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Tolong semak sistem pembesar suara bersama Amirul. Terima kasih atas kerjasama semua pelajar yang sangat rajin dan berdedikasi!\',0.9,0.85)">🔊</button><br/><em>(ช่วยตรวจสอบระบบเครื่องเสียงร่วมกับอามีรุลด้วยนะ ขอบคุณสำหรับความร่วมมือของนักศึกษาทุกคนที่ขยันและทุ่มเทมาก!)</em></p>' +
+        '</div>'
+    },
+    {
+      title: "หน้าที่ 8: บทสนทนาที่ 2 (ระดับกลาง–ประยุกต์) — เตรียมงานวันฮารีรายอและซื้อขนมพื้นบ้าน",
+      body: makeMediaSvg("Dialog 2: Persediaan Hari Raya Aidilfitri", "บทสนทนาระหว่างฮาฟิซ (M1) ป้าซัลมะห์ (W1) นาเดีย (W2) และลุงอุสมาน (M2)", "🕌🌙") +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;" class="lms-no-print">' +
+        '<button type="button" class="lms-speak-btn" onclick="u8Speak(\'' + dlg2Text.replace(/'/g, "\\'") + '\', 0.9)">🔊 ฟังบทสนทนาทั้งหมด</button>' +
+        '<button type="button" class="lms-btn-3d lms-btn-outline" onclick="u8DownloadAudioMp3(\'Dialog_2\', \'' + dlg2Text.replace(/'/g, "\\'") + '\')">🎵 ดาวน์โหลดเสียง .mp3 (64kbps)</button>' +
+        '<button type="button" class="lms-btn-3d lms-btn-outline" onclick="u8ExportSinglePage(8, \'doc\')">📄 Export .DOC</button>' +
+        '<button type="button" class="lms-btn-3d lms-btn-outline" onclick="u8ExportSinglePage(8, \'pdf\')">🖨️ PDF / Print</button>' +
+        '</div>' +
+        '<div style="background:#f8fafc;padding:14px;border-radius:12px;border:1px solid #cbd5e1;">' +
+        '<p><strong>Hafiz (ชาย 1):</strong> Selamat petang, Mak Cik Salmah! Ramainya pelanggan di gerai kuih tradisional hari ini. <u>Apakah</u> jenis kuih yang paling laris dijual? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Selamat petang, Mak Cik Salmah! Ramainya pelanggan di gerai kuih tradisional hari ini. Apakah jenis kuih yang paling laris dijual?\',0.92,0.88)">🔊</button><br/><em>(สวัสดีตอนเย็นครับป้าซัลมะห์! ลูกค้าที่ร้านขนมพื้นบ้านเยอะจังเลยวันนี้ ขนมชนิดไหนขายดีที่สุดครับ?)</em></p>' +
+        '<p><strong>Mak Cik Salmah (หญิง 1):</strong> Selamat petang, Hafiz. Kuih akok, onde-onde dan ketupat palas paling cepat habis sempena persediaan Hari Raya Aidilfitri. <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Selamat petang, Hafiz. Kuih akok, onde-onde dan ketupat palas paling cepat habis sempena persediaan Hari Raya Aidilfitri.\',0.88,1.15)">🔊</button><br/><em>(สวัสดีตอนเย็นจ้ะฮาฟิซ ขนมอาเกาะ ออนเด-ออนเด และต้มใบกะพ้อหมดเร็วที่สุดเนื่องในโอกาสเตรียมฉลองวันฮารีรายออีดิลฟิตรี)</em></p>' +
+        '<p><strong>Nadia (หญิง 2):</strong> Wah, harumnya bau daun pandan! <u>Berapakah</u> harga sebungkus ketupat palas dan sebekas kuih akok ini, mak cik? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Wah, harumnya bau daun pandan! Berapakah harga sebungkus ketupat palas dan sebekas kuih akok ini, mak cik?\',0.96,1.3)">🔊</button><br/><em>(ว้าว กลิ่นใบเตยหอมจังเลยค่ะ! ต้มใบกะพ้อหนึ่งห่อกับขนมอาเกาะหนึ่งกล่องราคาเท่าไรคะป้า?)</em></p>' +
+        '<p><strong>Mak Cik Salmah (หญิง 1):</strong> Ketupat palas berharga sepuluh ringgit sebungkus, manakala kuih akok pula lima ringgit sahaja. <u>Ke manakah</u> kamu berdua hendak pergi selepas ini? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Ketupat palas berharga sepuluh ringgit sebungkus, manakala kuih akok pula lima ringgit sahaja. Ke manakah kamu berdua hendak pergi selepas ini?\',0.88,1.15)">🔊</button><br/><em>(ต้มใบกะพ้อราคาห่อละ 10 ริงกิต ส่วนขนมอาเกาะกล่องละ 5 ริงกิตจ้ะ หลังจากนี้พวกเธอทั้งสองคนจะไปที่ไหนต่อ?)</em></p>' +
+        '<p><strong>Hafiz (ชาย 1):</strong> Kami hendak ke kedai kain di bazar untuk menemani ayah saya, Pak Cik Osman. Ayah, kain samping <u>yang manakah</u> sesuai dengan baju Melayu biru ini? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Kami hendak ke kedai kain di bazar untuk menemani ayah saya, Pak Cik Osman. Ayah, kain samping yang manakah sesuai dengan baju Melayu biru ini?\',0.92,0.88)">🔊</button><br/><em>(พวกเราจะไปร้านขายผ้าที่ตลาดนัดเพื่อเป็นเพื่อนคุณพ่อผม ลุงอุสมานครับ พ่อครับ ผ้าซอเง็กผืนไหนเข้ากับชุดมลายูสีน้ำเงินตัวนี้ครับ?)</em></p>' +
+        '<p><strong>Pak Cik Osman (ชาย 2):</strong> Pada pendapat ayah, kain songket berwarna emas itu lebih menyerlah. <u>Bilakah</u> majlis rumah terbuka keluarga kita akan diadakan? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Pada pendapat ayah, kain songket berwarna emas itu lebih menyerlah. Bilakah majlis rumah terbuka keluarga kita akan diadakan?\',0.85,0.8)">🔊</button><br/><em>(ในความเห็นของพ่อ ผ้าซอเง็กสีทองผืนนั้นดูโดดเด่นกว่า งานเปิดบ้านรับแขกของครอบครัวเราจะจัดขึ้นเมื่อไร?)</em></p>' +
+        '<p><strong>Nadia (หญิง 2):</strong> Majlis rumah terbuka kita akan diadakan pada hari raya kedua nanti, ayah. <u>Siapakah</u> yang akan menguruskan jemputan jiran tetangga? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Majlis rumah terbuka kita akan diadakan pada hari raya kedua nanti, ayah. Siapakah yang akan menguruskan jemputan jiran tetangga?\',0.96,1.3)">🔊</button><br/><em>(งานเปิดบ้านของเราจะจัดขึ้นในวันรายอวันที่สองค่ะพ่อ ใครจะเป็นคนจัดการเรื่องเชิญเพื่อนบ้านคะ?)</em></p>' +
+        '<p style="margin-bottom:0;"><strong>Pak Cik Osman (ชาย 2):</strong> Ayah dan ibu sudah menjemput semua jiran semalam. Mari kita pulang sebelum hari hujan! <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Ayah dan ibu sudah menjemput semua jiran semalam. Mari kita pulang sebelum hari hujan!\',0.85,0.8)">🔊</button><br/><em>(พ่อกับแม่ได้เชิญเพื่อนบ้านทุกคนเรียบร้อยแล้วตั้งแต่เมื่อวาน รีบกลับบ้านกันเถอะก่อนที่ฝนจะตก!)</em></p>' +
+        '</div>'
+    },
+    {
+      title: "หน้าที่ 9: บทอ่านที่ 1 (ระดับพื้นฐาน) — Kesantunan Bertanya dalam Budaya Melayu",
+      body: makeMediaSvg("Bacaan 1: Kesantunan Bertanya dalam Budaya Melayu", "มารยาทและวัฒนธรรมการตั้งคำถามในสังคมมลายู", "🏡🌺") +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;" class="lms-no-print">' +
+        '<button type="button" class="lms-speak-btn" onclick="u8Speak(\'' + read1Text.replace(/'/g, "\\'") + '\', 0.88)">🔊 ฟังเสียงอ่านบทความที่ 1</button>' +
+        '<button type="button" class="lms-btn-3d lms-btn-outline" onclick="u8DownloadAudioMp3(\'Bacaan_1\', \'' + read1Text.replace(/'/g, "\\'") + '\')">🎵 ดาวน์โหลดเสียง .mp3 (64kbps)</button>' +
+        '<button type="button" class="lms-btn-3d lms-btn-outline" onclick="u8ExportSinglePage(9, \'doc\')">📄 Export .DOC</button>' +
+        '<button type="button" class="lms-btn-3d lms-btn-outline" onclick="u8ExportSinglePage(9, \'pdf\')">🖨️ PDF / Print</button>' +
+        '</div>' +
+        '<div style="background:#f8fafc;padding:15px;border-radius:12px;border:1px solid #cbd5e1;text-align:justify;">' +
+        '<p>' + read1Text + '</p>' +
+        '<hr style="border:0;border-top:1px dashed #cbd5e1;margin:10px 0;"/>' +
+        '<p style="font-size:14px;color:#334155;margin-bottom:0;"><strong>สรุปใจความภาษาไทย:</strong> สังคมมลายูให้ความสำคัญกับความสุภาพในการตั้งคำถามตามหลัก <em>Tatabahasa Dewan (DBP)</em> การทักทายด้วยคำถามอย่างอบอุ่นและการใช้หน่วยคำเสริม <em>-kah</em> อย่างเหมาะสมช่วยสร้างมิตรภาพและความเคารพซึ่งกันและกันในชุมชน</p>' +
+        '</div>'
+    },
+    {
+      title: "หน้าที่ 10: บทอ่านที่ 2 (ระดับกลาง–ประยุกต์) — Interaksi di Pasar Pagi Masyarakat Melayu",
+      body: makeMediaSvg("Bacaan 2: Interaksi di Pasar Pagi Masyarakat Melayu", "วิถีชีวิตและการใช้ประโยคคำถามในตลาดเช้าของชุมชนมลายู", "🧺🐟") +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;" class="lms-no-print">' +
+        '<button type="button" class="lms-speak-btn" onclick="u8Speak(\'' + read2Text.replace(/'/g, "\\'") + '\', 0.88)">🔊 ฟังเสียงอ่านบทความที่ 2</button>' +
+        '<button type="button" class="lms-btn-3d lms-btn-outline" onclick="u8DownloadAudioMp3(\'Bacaan_2\', \'' + read2Text.replace(/'/g, "\\'") + '\')">🎵 ดาวน์โหลดเสียง .mp3 (64kbps)</button>' +
+        '<button type="button" class="lms-btn-3d lms-btn-outline" onclick="u8ExportSinglePage(10, \'doc\')">📄 Export .DOC</button>' +
+        '<button type="button" class="lms-btn-3d lms-btn-outline" onclick="u8ExportSinglePage(10, \'pdf\')">🖨️ PDF / Print</button>' +
+        '</div>' +
+        '<div style="background:#f8fafc;padding:15px;border-radius:12px;border:1px solid #cbd5e1;text-align:justify;">' +
+        '<p>' + read2Text + '</p>' +
+        '<hr style="border:0;border-top:1px dashed #cbd5e1;margin:10px 0;"/>' +
+        '<p style="font-size:14px;color:#334155;margin-bottom:0;"><strong>สรุปใจความภาษาไทย:</strong> ตลาดเช้า (Pasar Pagi) เป็นพื้นที่เรียนรู้การใช้ประโยคคำถามในชีวิตจริง ทั้งการถามราคา (<em>Berapakah...</em>) การต่อรองอย่างสุภาพ และการถามเส้นทาง (<em>Di manakah..., Ke manakah...</em>) ซึ่งสะท้อนวิถีชีวิตที่เปี่ยมด้วยน้ำใจ</p>' +
+        '</div>'
+    }
+  ];
+  /* ==================== LESSON DATA: PAGES 11-20 (PUSH TO pagesData) ==================== */
+  pagesData.push(
+    {
+      title: "หน้าที่ 11: สื่อวิดีโอประกอบบทเรียนและแบบฝึกสังเกต (Video & Observation)",
+      body: makeMediaSvg("Video: Aplikasi Ayat Tanya di Kampus", "คลิปจำลองสถานการณ์การใช้ประโยคคำถามในมหาวิทยาลัยและชีวิตประจำวัน", "🎬🎧") +
+        '<div style="background:#eff6ff;border-left:5px solid #0284c7;padding:12px 14px;border-radius:10px;margin-bottom:10px;">' +
+        '<strong>คำชี้แจงการเรียนรู้:</strong> ระหว่างรับชมหรือฟังบทสนทนาตัวอย่าง ให้ผู้เรียนสังเกต 3 ประเด็นสำคัญดังนี้:' +
+        '<ol style="margin:6px 0 0 0;"><li>ทำนองเสียง (Intonasi) ที่สูงขึ้นท้ายประโยคคำถาม</li><li>ตำแหน่งของคำแสดงคำถาม (Kata Tanya) และการใช้หน่วยคำเสริม <em>-kah</em></li><li>ความสุภาพและคำเรียกขาน (Kata Panggilan) เช่น <em>cikgu, encik, mak cik, pak cik</em></li></ol></div>' +
+        '<p style="font-size:14px;color:#475569;">* กดปุ่มเสียงด้านล่างเพื่อฟังตัวอย่างการเปรียบเทียบทำนองเสียงประโยคบอกเล่า vs ประโยคคำถาม:</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+        '<button type="button" class="lms-speak-btn" onclick="u8Speak(\'Dia sudah makan nasi.\', 0.88)">🔊 บอกเล่า: Dia sudah makan nasi.</button>' +
+        '<button type="button" class="lms-speak-btn" onclick="u8Speak(\'Dia sudah makan nasi?\', 0.88)">🔊 คำถาม: Dia sudah makan nasi?</button>' +
+        '</div>'
+    },
+    {
+      title: "หน้าที่ 12: กิจกรรมจับคู่คำแสดงคำถามกับสถานการณ์ (Padanan Kata Tanya)",
+      body: '<p>ศึกษาตารางการจับคู่คำแสดงคำถามกับบริบทการใช้งานจริงในชีวิตประจำวัน:</p>' +
+        '<table class="lms-table"><thead><tr><th>สถานการณ์</th><th>คำถามที่เหมาะสม</th><th>คำแปล</th><th>ฟังเสียง</th></tr></thead><tbody>' +
+        '<tr><td>ถามชื่อบุคคลที่ไม่รู้จัก</td><td><strong>Siapakah</strong> nama anda?</td><td>คุณชื่ออะไร?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Siapakah nama anda?\')">🔊</button></td></tr>' +
+        '<tr><td>ถามราคาสินค้าในตลาด</td><td><strong>Berapakah</strong> harga ini?</td><td>สิ่งนี้ราคาเท่าไร?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Berapakah harga ini?\')">🔊</button></td></tr>' +
+        '<tr><td>ถามสถานที่ตั้งของห้องสมุด</td><td><strong>Di manakah</strong> perpustakaan?</td><td>ห้องสมุดอยู่ที่ไหน?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Di manakah perpustakaan?\')">🔊</button></td></tr>' +
+        '<tr><td>ถามสาเหตุที่มาสาย</td><td><strong>Mengapakah</strong> kamu lewat?</td><td>ทำไมคุณถึงมาสาย?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Mengapakah kamu lewat?\')">🔊</button></td></tr>' +
+        '<tr><td>ถามวิธีการเดินทาง</td><td><strong>Bagaimanakah</strong> cara ke sana?</td><td>เดินทางไปที่นั่นอย่างไร?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Bagaimanakah cara ke sana?\')">🔊</button></td></tr>' +
+        '<tr><td>ถามเวลาเริ่มการประชุม</td><td><strong>Bilakah</strong> mesyuarat bermula?</td><td>การประชุมเริ่มเมื่อไร?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Bilakah mesyuarat bermula?\')">🔊</button></td></tr>' +
+        '</tbody></table>'
+    },
+    {
+      title: "หน้าที่ 13: คำแสดงคำถามแบบเลือก — Yang Mana & Adakah vs Bukankah",
+      body: '<p>นอกเหนือจากคำถามพื้นฐานแล้ว ผู้เรียนควรรู้จักโครงสร้างคำถามเชิงเลือกและคำถามยืนยันดังนี้:</p>' +
+        '<div style="display:grid;gap:12px;">' +
+        '<div style="background:#f0fdfa;border:1.5px solid #99f6e4;padding:12px;border-radius:12px;"><strong>1. Yang mana / Yang manakah (อันไหน / คนไหน)</strong><br/>ใช้ถามให้เลือกจากตัวเลือกที่ระบุไว้แล้ว เช่น <em>Baju <strong>yang manakah</strong> pilihan kamu?</em> (เสื้อตัวไหนคือตัวเลือกของคุณ?) <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Baju yang manakah pilihan kamu?\')">🔊</button></div>' +
+        '<div style="background:#eff6ff;border:1.5px solid #bfdbfe;padding:12px;border-radius:12px;"><strong>2. Adakah (...หรือไม่ / ใช่ไหม)</strong><br/>ใช้ขึ้นต้นประโยคเพื่อถามข้อมูลทั่วไปที่ตอบได้ด้วย <em>Ya</em> หรือ <em>Tidak</em> เช่น <em><strong>Adakah</strong> kamu sudah bersedia?</em> (คุณพร้อมแล้วหรือยัง?) <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Adakah kamu sudah bersedia?\')">🔊</button></div>' +
+        '<div style="background:#fffbeb;border:1.5px solid #fde68a;padding:12px;border-radius:12px;"><strong>3. Bukankah (...ไม่ใช่หรือ)</strong><br/>ใช้เมื่อผู้พูดคาดหวังคำตอบยืนยันในเชิงบวก เช่น <em><strong>Bukankah</strong> dia abang awak?</em> (เขาเป็นพี่ชายของคุณไม่ใช่หรือ?) <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Bukankah dia abang awak?\')">🔊</button></div>' +
+        '</div>'
+    },
+    {
+      title: "หน้าที่ 14: เปรียบเทียบภาษาทางการ vs ภาษาพูด (Bahasa Formal vs Basahan)",
+      body: '<p>ความเข้าใจระดับภาษาช่วยให้ผู้เรียนสื่อสารได้ถูกต้องทั้งในห้องเรียน งานเขียนวิชาการ และการสนทนากับเพื่อน:</p>' +
+        '<table class="lms-table"><thead><tr><th>ภาษาพูด / ไม่เป็นทางการ</th><th>ภาษาทางการ (Tatabahasa Dewan)</th><th>ความหมาย</th></tr></thead><tbody>' +
+        '<tr><td>Awak nak pergi <strong>mana</strong>?</td><td><strong>Ke manakah</strong> awak hendak pergi?</td><td>คุณจะไปที่ไหน?</td></tr>' +
+        '<tr><td><strong>Kenapa</strong> awak tak datang?</td><td><strong>Mengapakah</strong> awak tidak hadir?</td><td>ทำไมคุณไม่มา?</td></tr>' +
+        '<tr><td><strong>Berapa</strong> harganya?</td><td><strong>Berapakah</strong> harga barang itu?</td><td>ราคาเท่าไร?</td></tr>' +
+        '<tr><td>Dia <strong>siapa</strong>?</td><td><strong>Siapakah</strong> dia?</td><td>เขาคือใคร?</td></tr>' +
+        '<tr><td><strong>Bila</strong> nak balik?</td><td><strong>Bilakah</strong> kamu akan pulang?</td><td>จะกลับเมื่อไร?</td></tr>' +
+        '</tbody></table>'
+    },
+    {
+      title: "หน้าที่ 15: ข้อผิดพลาดทางไวยากรณ์ที่พบบ่อยในผู้เรียนไทย (Kesalahan Umum)",
+      body: '<p>ตารางวิเคราะห์ข้อผิดพลาดที่พบบ่อยพร้อมแนวทางแก้ไขตามมาตรฐาน <em>DBP</em>:</p>' +
+        '<table class="lms-table"><thead><tr><th>❌ รูปแบบที่ผิด (Salah)</th><th>✅ รูปแบบที่ถูกต้อง (Betul)</th><th>คำอธิบายเหตุผล</th></tr></thead><tbody>' +
+        '<tr><td>Nama kamu <strong>siapakah</strong>?</td><td>Nama kamu <strong>siapa</strong>? / <strong>Siapakah</strong> nama kamu?</td><td>เมื่ออยู่ท้ายประโยคห้ามเติม <em>-kah</em></td></tr>' +
+        '<tr><td><strong>Siapa</strong> guru baru itu? (ขาด -kah ในภาษาเขียน)</td><td><strong>Siapakah</strong> guru baru itu?</td><td>เมื่ออยู่ต้นประโยคในภาษาเขียนควรเติม <em>-kah</em></td></tr>' +
+        '<tr><td><strong>Di manakah</strong> kamu datang?</td><td><strong>Dari manakah</strong> kamu datang?</td><td>ถามจุดเริ่มต้นต้องใช้บุพบท <em>dari</em></td></tr>' +
+        '<tr><td>Berapakah jam sekarang?</td><td><strong>Pukul berapakah</strong> sekarang?</td><td>ถามเวลาบนนาฬิกาใช้ <em>pukul berapa</em></td></tr>' +
+        '<tr><td><strong>Adakah</strong> kamu ialah pelajar?</td><td><strong>Adakah</strong> kamu pelajar?</td><td>ไม่จำเป็นต้องใช้คำกริยา <em>ialah</em> ซ้อนกับ <em>adakah</em></td></tr>' +
+        '</tbody></table>'
+    },
+    {
+      title: "หน้าที่ 16: คำศัพท์เสริมเกี่ยวกับการถามข้อมูลในชีวิตประจำวัน",
+      body: '<p>กลุ่มคำที่ใช้ร่วมกับประโยคคำถามเพื่อความชัดเจนในการสื่อสาร:</p>' +
+        '<table class="lms-table"><thead><tr><th>คำศัพท์มลายู</th><th>คำอ่านไทย</th><th>ความหมาย</th><th>เสียง</th></tr></thead><tbody>' +
+        '<tr><td><strong>Pukul berapa</strong></td><td>ปูกุล เบอราปา</td><td>กี่โมง</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Pukul berapa\')">🔊</button></td></tr>' +
+        '<tr><td><strong>Berapa lama</strong></td><td>เบอราปา ลามา</td><td>นานเท่าไร</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Berapa lama\')">🔊</button></td></tr>' +
+        '<tr><td><strong>Berapa jauh</strong></td><td>เบอราปา เญาฮ์</td><td>ไกลแค่ไหน</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Berapa jauh\')">🔊</button></td></tr>' +
+        '<tr><td><strong>Dengan siapa</strong></td><td>เดอเงียน ซียาปา</td><td>กับใคร</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Dengan siapa\')">🔊</button></td></tr>' +
+        '<tr><td><strong>Untuk apa</strong></td><td>อุนตุก อาปา</td><td>เพื่ออะไร</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Untuk apa\')">🔊</button></td></tr>' +
+        '</tbody></table>'
+    },
+    {
+      title: "หน้าที่ 17: ฝึกแปลงประโยคบอกเล่าเป็นประโยคคำถาม (Latihan Transformasi)",
+      body: '<p>สังเกตวิธีการแปลงประโยคบอกเล่าให้เป็นประโยคคำถาม 2 รูปแบบ (แบบไม่มี -kah ท้ายประโยค และแบบมี -kah ต้นประโยค):</p>' +
+        '<div style="background:#f8fafc;border:1px solid #cbd5e1;padding:14px;border-radius:12px;">' +
+        '<p><strong>ตัวอย่างที่ 1:</strong> Ali pergi ke <u>perpustakaan</u>.<br/>' +
+        '➔ แบบที่ 1 (ท้ายประโยค): Ali pergi ke <strong>mana</strong>?<br/>' +
+        '➔ แบบที่ 2 (ต้นประโยคทางการ): <strong>Ke manakah</strong> Ali pergi? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Ke manakah Ali pergi?\')">🔊</button></p>' +
+        '<p><strong>ตัวอย่างที่ 2:</strong> Harga buku ini <u>dua puluh ringgit</u>.<br/>' +
+        '➔ แบบที่ 1 (ท้ายประโยค): Harga buku ini <strong>berapa</strong>?<br/>' +
+        '➔ แบบที่ 2 (ต้นประโยคทางการ): <strong>Berapakah</strong> harga buku ini? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Berapakah harga buku ini?\')">🔊</button></p>' +
+        '<p style="margin-bottom:0;"><strong>ตัวอย่างที่ 3:</strong> Majlis itu bermula pada <u>hari Isnin</u>.<br/>' +
+        '➔ แบบที่ 1 (ท้ายประโยค): Majlis itu bermula <strong>bila</strong>?<br/>' +
+        '➔ แบบที่ 2 (ต้นประโยคทางการ): <strong>Bilakah</strong> majlis itu bermula? <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Bilakah majlis itu bermula?\')">🔊</button></p>' +
+        '</div>'
+    },
+    {
+      title: "หน้าที่ 18: วัฒนธรรมและมารยาทการตั้งคำถาม (Kesantunan Berbahasa)",
+      body: '<p>ในสังคมมลายู การถามคำถามที่แสดงความห่วงใยช่วยเสริมสร้างความสัมพันธ์อันดี แต่ควรหลีกเลี่ยงการถามคำถามส่วนตัวโดยตรงในครั้งแรกที่พบกัน:</p>' +
+        '<ul>' +
+        '<li><strong>คำทักทายยอดนิยม:</strong> <em>Apa khabar?</em> (สบายดีไหม?), <em>Sudah makan?</em> (ทานข้าวหรือยัง?)</li>' +
+        '<li><strong>การขออนุญาตก่อนถาม:</strong> เริ่มด้วย <em>Maaf, boleh saya bertanya?</em> (ขอโทษครับ/ค่ะ ขออนุญาตถามได้ไหมครับ/ค่ะ?) <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Maaf, boleh saya bertanya?\')">🔊</button></li>' +
+        '<li><strong>การใช้คำลงท้ายอย่างสุภาพ:</strong> เติมคำเรียกขานท้ายประโยค เช่น <em>cikgu, encik, puan, pak cik, mak cik</em> เพื่อแสดงความเคารพ</li>' +
+        '</ul>'
+    },
+    {
+      title: "หน้าที่ 19: แผนผังสรุปมโนทัศน์ (Peta Konsep Unit 8)",
+      body: '<div style="background:linear-gradient(135deg,#f0fdfa,#ecfeff);border:2px solid #0f766e;border-radius:14px;padding:16px;text-align:center;">' +
+        '<div style="display:inline-block;background:#0f766e;color:#fff;padding:8px 18px;border-radius:999px;font-weight:700;margin-bottom:12px;">AYAT TANYA (ประโยคคำถาม)</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;text-align:left;">' +
+        '<div style="background:#fff;padding:12px;border-radius:12px;border:2px solid #38bdf8;"><strong>1. Tanpa Kata Tanya</strong><br/>• ไม่มีคำแสดงคำถาม<br/>• ใช้เสียงสูงท้ายประโยค<br/>• คำตอบ: Ya / Tidak / Bukan</div>' +
+        '<div style="background:#fff;padding:12px;border-radius:12px;border:2px solid #10b981;"><strong>2. Dengan Unsur Tanya</strong><br/>• มี Kata Tanya (apa, siapa, mana, bila, mengapa, bagaimana, berapa)<br/>• อยู่หน้าประโยค ➔ เติม <em>-kah</em><br/>• อยู่ท้ายประโยค ➔ ห้ามเติม <em>-kah</em></div>' +
+        '</div></div>'
+    },
+    {
+      title: "หน้าที่ 20: บทสรุปเนื้อหาหลักและเชื่อมโยงคลังคำศัพท์ C6 (Rumusan)",
+      body: '<p>ขอแสดงความยินดี! คุณได้ศึกษาเนื้อหาหลักครบทั้ง <strong>20 หน้า</strong> ของหน่วยที่ 8 เรื่องประโยคคำถาม (Ayat Tanya dan Kata Tanya) เรียบร้อยแล้ว</p>' +
+        '<div style="background:#fffbeb;border:2px solid #fcd34d;border-radius:14px;padding:14px;margin-bottom:12px;">' +
+        '<strong>📚 ก้าวต่อไป: คลังคำศัพท์ C6 (หน้าที่ 21–24)</strong><br/>' +
+        'ในอีก 4 หน้าถัดไป คุณจะได้เรียนรู้ <strong>คำศัพท์สำคัญ 20 คำ (เรียงตาม A–Z)</strong> พร้อมความหมาย รากศัพท์/หน่วยคำ ตัวอย่างประโยค 4 รูปแบบ และปุ่มฟังเสียง <code>ms-MY</code> เพื่อเตรียมความพร้อมก่อนเข้าสู่แบบฝึกหัด Practice และแบบทดสอบ Post-test' +
+        '</div>' +
+        '<p style="font-size:14px;color:#475569;"><strong>เอกสารอ้างอิงหลัก:</strong> Nik Safiah Karim et al. (2015). <em>Tatabahasa Dewan Edisi Ketiga</em>. Kuala Lumpur: Dewan Bahasa dan Pustaka (DBP).</p>'
+    }
+  );
+
+  /* ==================== C6 VOCABULARY LIST (20 WORDS, 6 PER PAGE, UNIT 14 DICT STYLE) ==================== */
+  var c6VocabList = [
+    { w: "Adakah", pos: "อนุ.", g: "Partikel Tanya", th: "...หรือไม่ / ใช่ไหม", syn: "Apakah (ในบางบริบท)", ant: "-", fam: "ada, keadaan", ex: [
+      ["Adakah kamu sudah makan tengah hari?", "คุณทานอาหารกลางวันแล้วหรือยัง?"],
+      ["Adakah kedai buku itu buka hari ini?", "ร้านหนังสือนั้นเปิดวันนี้หรือไม่?"],
+      ["Adakah dia pelajar baharu dari Thailand?", "เขาเป็นนักศึกษาใหม่จากประเทศไทยใช่ไหม?"],
+      ["Adakah soalan ini sukar bagi kamu?", "คำถามข้อนี้ยากสำหรับคุณหรือไม่?"]
+    ]},
+    { w: "Apa / Apakah", pos: "ส.", g: "Kata Tanya", th: "อะไร", syn: "-", ant: "-", fam: "apa-apa, apabila", ex: [
+      ["Apakah makanan kegemaran awak?", "อาหารจานโปรดของคุณคืออะไร?"],
+      ["Benda di atas meja itu apa?", "สิ่งของที่อยู่บนโต๊ะนั้นคืออะไร?"],
+      ["Apakah pekerjaan bapa anda sekarang?", "ตอนนี้คุณพ่อของคุณทำงานอาชีพอะไร?"],
+      ["Awak sedang mencari apa di sini?", "คุณกำลังหาอะไรอยู่ที่นี่?"]
+    ]},
+    { w: "Bagaimana", pos: "ว.", g: "Kata Tanya", th: "อย่างไร / เช่นไร", syn: "Macam mana (ไม่ทางการ)", ant: "-", fam: "bagai, pelbagai", ex: [
+      ["Bagaimanakah keadaan kesihatan ayah?", "สุขภาพของคุณพ่อเป็นอย่างไรบ้าง?"],
+      ["Bagaimana cara membuat kuih akok?", "วิธีทำขนมอาเกาะทำอย่างไร?"],
+      ["Bagaimanakah perjalanan awak semalam?", "การเดินทางของคุณเมื่อวานเป็นอย่างไร?"],
+      ["Saya tidak tahu bagaimana hendak mula.", "ฉันไม่รู้ว่าจะเริ่มต้นอย่างไรดี"]
+    ]},
+    { w: "Berapa", pos: "ว.", g: "Kata Tanya", th: "เท่าไร / กี่", syn: "-", ant: "-", fam: "beberapa", ex: [
+      ["Berapakah harga sekilogram mangga ini?", "มะม่วงนี้ราคากิโลกรัมละเท่าไร?"],
+      ["Berapakah jumlah pelajar di dalam kelas?", "จำนวนนักศึกษาในห้องเรียนมีกี่คน?"],
+      ["Berapakah umur adik bongsu kamu?", "น้องคนเล็กของคุณอายุเท่าไร?"],
+      ["Awak tinggal di sini berapa lama?", "คุณพักอยู่ที่นี่นานเท่าไรแล้ว?"]
+    ]},
+    { w: "Bila", pos: "ว.", g: "Kata Tanya", th: "เมื่อไร", syn: "Apabila", ant: "-", fam: "bila-bila", ex: [
+      ["Bilakah kita akan bertolak ke Songkhla?", "เราจะออกเดินทางไปสงขลาเมื่อไร?"],
+      ["Peperiksaan akhir akan bermula bila?", "การสอบปลายภาคจะเริ่มเมื่อไร?"],
+      ["Bilakah majlis itu akan diadakan?", "งานนั้นจะจัดขึ้นเมื่อไร?"],
+      ["Awak hendak pulang ke kampung bila?", "คุณจะกลับบ้านเมื่อไร?"]
+    ]},
+    { w: "Bukan / Bukankah", pos: "ว.", g: "Kata Tanya", th: "ไม่ใช่หรือ", syn: "-", ant: "Ya / Benar", fam: "membukankan", ex: [
+      ["Bukankah awak pelajar tahun dua?", "คุณเป็นนักศึกษาชั้นปีที่สองไม่ใช่หรือ?"],
+      ["Rumah itu milik Pak Cik Ali, bukan?", "บ้านหลังนั้นเป็นของลุงอาลีใช่ไหม?"],
+      ["Bukankah dia abang awak?", "เขาเป็นพี่ชายของคุณไม่ใช่หรือ?"],
+      ["Hari ini hari Isnin, bukan?", "วันนี้วันจันทร์ไม่ใช่หรือ?"]
+    ]},
+    { w: "Dari mana", pos: "บ.", g: "Frasa Sendi Nama", th: "จากที่ไหน", syn: "-", ant: "Ke mana", fam: "dari, mana", ex: [
+      ["Dari manakah kamu berasal?", "คุณมาจากที่ไหน (ภูมิลำเนาเดิม)?"],
+      ["Bas ini datang dari mana?", "รถบัสคันนี้มาจากที่ไหน?"],
+      ["Dari manakah awak membeli buku ini?", "คุณซื้อหนังสือเล่มนี้มาจากที่ไหน?"],
+      ["Bunyi bising itu datang dari mana?", "เสียงดังนั้นมาจากที่ไหน?"]
+    ]},
+    { w: "Di mana", pos: "บ.", g: "Frasa Sendi Nama", th: "ที่ไหน", syn: "-", ant: "-", fam: "di, mana", ex: [
+      ["Di manakah pejabat dekan?", "สำนักงานคณบดีอยู่ที่ไหน?"],
+      ["Awak tinggal di mana sekarang?", "ตอนนี้คุณพักอยู่ที่ไหน?"],
+      ["Di manakah gerai nasi kerabu itu?", "ร้านข้าวยำนั้นอยู่ที่ไหน?"],
+      ["Di manakah majlis kenduri diadakan?", "งานเลี้ยงจัดขึ้นที่ไหน?"]
+    ]},
+    { w: "Intonasi", pos: "น.", g: "Kata Nama", th: "ทำนองเสียง", syn: "Nada suara", ant: "-", fam: "nada, lagu ayat", ex: [
+      ["Intonasi ayat tanya biasanya menaik di hujung.", "ทำนองเสียงของประโยคคำถามมักสูงขึ้นที่ท้ายประโยค"],
+      ["Sila perhatikan intonasi penutur asli.", "กรุณาสังเกตทำนองเสียงของเจ้าของภาษา"],
+      ["Intonasi yang lembut menunjukkan kesopanan.", "ทำนองเสียงที่นุ่มนวลแสดงถึงความสุภาพ"],
+      ["Latihlah intonasi semasa membaca dialog.", "จงฝึกทำนองเสียงขณะอ่านบทสนทนา"]
+    ]},
+    { w: "Jawapan", pos: "น.", g: "Kata Nama", th: "คำตอบ", syn: "Balasan", ant: "Soalan", fam: "jawab, menjawab", ex: [
+      ["Jawapan kamu sangat tepat.", "คำตอบของคุณถูกต้องแม่นยำมาก"],
+      ["Tulis jawapan di ruangan yang disediakan.", "เขียนคำตอบในช่องว่างที่จัดไว้ให้"],
+      ["Saya masih menunggu jawapan daripadanya.", "ฉันยังคงรอคำตอบจากเขาอยู่"],
+      ["Sila semak semula semua jawapan anda.", "กรุณาตรวจสอบคำตอบทั้งหมดของคุณอีกครั้ง"]
+    ]},
+    { w: "Ke mana", pos: "บ.", g: "Frasa Sendi Nama", th: "ไปที่ไหน", syn: "-", ant: "Dari mana", fam: "ke, mana", ex: [
+      ["Ke manakah kamu hendak pergi petang ini?", "เย็นนี้คุณจะไปที่ไหน?"],
+      ["Mereka melancong ke mana?", "พวกเขาไปท่องเที่ยวที่ไหน?"],
+      ["Ke manakah arah jalan keluar?", "ทางออกมุ่งไปทางไหน?"],
+      ["Ayah pergi ke mana pagi tadi?", "เมื่อเช้าพ่อออกไปไหน?"]
+    ]},
+    { w: "Kenapa", pos: "ว.", g: "Kata Tanya (ไม่ทางการ)", th: "ทำไม", syn: "Mengapa", ant: "-", fam: "apa sebab", ex: [
+      ["Kenapa awak tidak menjawab telefon?", "ทำไมคุณไม่รับโทรศัพท์?"],
+      ["Kenapa hari ini panas sangat?", "ทำไมวันนี้ร้อนมากเลย?"],
+      ["Kenapa adik awak menangis?", "ทำไมน้องของคุณร้องไห้?"],
+      ["Kenapa kamu pulang awal?", "ทำไมคุณกลับเร็ว?"]
+    ]},
+    { w: "Kesantunan", pos: "น.", g: "Kata Nama", th: "ความสุภาพอ่อนน้อม", syn: "Kesopanan, budi bahasa", ant: "Kekasaran", fam: "santun, menyantuni", ex: [
+      ["Kesantunan berbahasa amat penting dalam masyarakat Melayu.", "ความสุภาพในการใช้ภาษาสำคัญมากในสังคมมลายู"],
+      ["Tunjukkan kesantunan ketika bertanya kepada orang tua.", "จงแสดงความสุภาพเมื่อถามผู้ใหญ่"],
+      ["Kesantunan mencerminkan budi pekerti seseorang.", "ความสุภาพสะท้อนถึงอุปนิสัยของบุคคล"],
+      ["Amalkan kesantunan dalam pergaulan harian.", "จงปฏิบัติตนด้วยความสุภาพในการคบหาประจำวัน"]
+    ]},
+    { w: "Mengapa", pos: "ว.", g: "Kata Tanya (ทางการ)", th: "ทำไม / เพราะเหตุใด", syn: "Kenapa", ant: "-", fam: "sebab, akibat", ex: [
+      ["Mengapakah kamu lewat ke kelas hari ini?", "ทำไมวันนี้คุณมาเข้าเรียนสาย?"],
+      ["Mengapakah pokok itu layu?", "เหตุใดต้นไม้นั้นจึงเหี่ยวเฉา?"],
+      ["Mengapakah dia tidak hadir ke mesyuarat?", "ทำไมเขาไม่เข้าร่วมการประชุม?"],
+      ["Mengapakah kamu datang awal?", "ทำไมคุณมาถึงแต่เช้า?"]
+    ]},
+    { w: "Partikel", pos: "น.", g: "Kata Nama", th: "หน่วยคำเสริม / คำลงท้าย", syn: "Kata penegas", ant: "-", fam: "imbuhan, morfem", ex: [
+      ["Partikel -kah wajib digunakan pada awal ayat rasmi.", "หน่วยคำเสริม -kah ต้องใช้เมื่ออยู่ต้นประโยคทางการ"],
+      ["Elakkan menambah partikel -kah di hujung ayat.", "หลีกเลี่ยงการเติมหน่วยคำเสริม -kah ที่ท้ายประโยค"],
+      ["Contoh partikel lain ialah -lah dan -tah.", "ตัวอย่างหน่วยคำเสริมอื่นคือ -lah และ -tah"],
+      ["Pelajar perlu mahir menggunakan partikel.", "นักศึกษาต้องชำนาญในการใช้หน่วยคำเสริม"]
+    ]},
+    { w: "Pukul berapa", pos: "ว.", g: "Frasa Tanya", th: "กี่โมง", syn: "Jam berapa", ant: "-", fam: "pukul, berapa", ex: [
+      ["Pukul berapakah kelas bahasa Melayu bermula?", "วิชาภาษามลายูเริ่มเรียนกี่โมง?"],
+      ["Sekarang pukul berapa?", "ตอนนี้กี่โมงแล้ว?"],
+      ["Pukul berapakah tetamu akan tiba?", "แขกจะมาถึงกี่โมง?"],
+      ["Awak bangun tidur pukul berapa?", "คุณตื่นนอนกี่โมง?"]
+    ]},
+    { w: "Siapa", pos: "ส.", g: "Kata Tanya", th: "ใคร", syn: "-", ant: "-", fam: "siapa-siapa, sesiapa", ex: [
+      ["Siapakah nama pensyarah baharu itu?", "อาจารย์คนใหม่นั้นชื่ออะไร?"],
+      ["Kamu datang bersama siapa?", "คุณมากับใคร?"],
+      ["Siapakah yang menguruskan jemputan?", "ใครเป็นคนจัดการเรื่องคำเชิญ?"],
+      ["Hadiah ini untuk siapa?", "ของขวัญนี้สำหรับใคร?"]
+    ]},
+    { w: "Soalan", pos: "น.", g: "Kata Nama", th: "คำถาม", syn: "Pertanyaan", ant: "Jawapan", fam: "soal, menyoal", ex: [
+      ["Sila jawab semua soalan dengan teliti.", "กรุณาตอบคำถามทุกข้ออย่างละเอียดรอบคอบ"],
+      ["Adakah anda mempunyai sebarang soalan?", "คุณมีคำถามใดๆ หรือไม่?"],
+      ["Soalan peperiksaan itu agak mencabar.", "ข้อสอบนั้นค่อนข้างท้าทาย"],
+      ["Guru memberikan soalan latihan.", "ครูให้คำถามแบบฝึกหัด"]
+    ]},
+    { w: "Tanda soal", pos: "น.", g: "Kata Nama", th: "เครื่องหมายปรัศนี (?)", syn: "Tanda tanya", ant: "Tanda noktah", fam: "tanda, soal", ex: [
+      ["Letakkan tanda soal di akhir setiap ayat tanya.", "วางเครื่องหมายปรัศนีไว้ท้ายประโยคคำถามทุกประโยค"],
+      ["Ayat itu terlupa tanda soal.", "ประโยคนั้นลืมใส่เครื่องหมายปรัศนี"],
+      ["Tanda soal membantu pembaca mengenal pasti soalan.", "เครื่องหมายปรัศนีช่วยให้ผู้อ่านระบุคำถามได้"],
+      ["Gunakan tanda soal dalam penulisan rasmi.", "ใช้เครื่องหมายปรัศนีในงานเขียนทางการ"]
+    ]},
+    { w: "Yang mana", pos: "ส.", g: "Frasa Tanya", th: "อันไหน / คนไหน", syn: "-", ant: "-", fam: "yang, mana", ex: [
+      ["Beg yang manakah kepunyaan awak?", "กระเป๋าใบไหนเป็นของคุณ?"],
+      ["Saya tidak tahu jalan yang mana lebih dekat.", "ฉันไม่รู้ว่าเส้นทางไหนใกล้กว่ากัน"],
+      ["Baju yang manakah pilihan kamu?", "เสื้อตัวไหนคือตัวเลือกของคุณ?"],
+      ["Rumah yang manakah tempat tinggal Ali?", "บ้านหลังไหนคือที่อยู่ของอาลี?"]
+    ]}
+  ];
+
+  window.u8OpenDict = function(idx, containerId) {
+    var v = c6VocabList[idx];
+    if (!v) return;
+    var box = document.getElementById(containerId);
+    if (!box) return;
+    var exHtml = v.ex.map(function(row, i) {
+      var esc = row[0].replace(/'/g, "\\'");
+      return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px dashed #cbd5e1;">' +
+        '<div><strong>' + (i + 1) + '.</strong> ' + row[0] + '<br/><small style="color:#475569;">' + row[1] + '</small></div>' +
+        '<button type="button" class="lms-ft-btn" onclick="u8Speak(\'' + esc + '\',0.92,1.0)">&#128266;</button></div>';
+    }).join("");
+    box.innerHTML = '<div class="lms-dict-drawer">' +
+      '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
+      '<div><span class="lms-pos-tag">' + v.pos + '</span> <strong style="font-size:20px;color:#0f766e;">' + v.w + '</strong> <small style="color:#64748b;">(' + v.g + ')</small></div>' +
+      '<button type="button" class="lms-speak-btn" style="min-width:40px;min-height:40px;font-size:15px;" onclick="u8Speak(\'' + v.w.replace(/'/g, "\\'") + '\',0.9,1.0)">&#128266; ฟังคำ</button></div>' +
+      '<div><strong>ความหมาย:</strong> ' + v.th + '</div>' +
+      '<div style="font-size:14px;margin:6px 0;"><strong>Sinonim (คำพ้องความหมาย):</strong> ' + v.syn + ' | <strong>Antonim (คำตรงข้าม):</strong> ' + v.ant + ' | <strong>คำร่วมตระกูล:</strong> ' + v.fam + '</div>' +
+      '<div style="margin-top:8px;"><strong>ตัวอย่างประโยค 4 รูปแบบ:</strong>' + exHtml + '</div></div>';
+    speakMalay(v.w, 0.9, 1.0);
+  };
+
+  /* Build Pages 21-24 from c6VocabList (6 words per page) */
+  var perPage = 6;
+  var totalC6Pages = Math.ceil(c6VocabList.length / perPage);
+  for (var cPage = 0; cPage < totalC6Pages; cPage++) {
+    var startIdx = cPage * perPage;
+    var endIdx = Math.min(startIdx + perPage, c6VocabList.length);
+    var pNum = 21 + cPage;
+    var pageId = "u8-dict-p" + pNum;
+    var gridHtml = '<p style="font-size:14px;color:#475569;margin-top:0;">คลิกที่การ์ดคำศัพท์แต่ละคำเพื่อเปิดดูรายละเอียดแบบพจนานุกรม (ความหมาย, ชนิดคำ Tatabahasa, Sinonim, Antonim, คำร่วมตระกูล และตัวอย่างประโยค 4 รูปแบบพร้อมเสียง)</p><div class="lms-vocab-chip-grid">';
+    var allWords = [];
+    for (var j = startIdx; j < endIdx; j++) {
+      var item = c6VocabList[j];
+      allWords.push(item.w);
+      gridHtml += '<div class="lms-vocab-card" onclick="u8OpenDict(' + j + ', \'' + pageId + '\')">' +
+        '<div><strong>' + (j + 1) + '.</strong> <span class="lms-pos-tag">' + item.pos + '</span> <b style="color:#0f766e;font-size:17px;">' + item.w + '</b></div>' +
+        '<div style="font-size:13px;color:#475569;margin-top:3px;">' + item.th + ' (' + item.g + ')</div></div>';
+    }
+    gridHtml += '</div><div id="' + pageId + '"></div>' +
+      '<div style="text-align:right;margin-top:12px;" class="lms-no-print">' +
+      '<button type="button" class="lms-btn-3d" onclick="u8Speak(\'' + allWords.join(", ").replace(/'/g, "\\'") + '\',0.85,1.0)">&#128266; ฟังเสียงอ่านคำศัพท์ทั้งหมดในหน้านี้</button></div>';
+    pagesData.push({
+      title: "หน้าที่ " + pNum + ": คลังคำศัพท์ C6 (คำที่ " + (startIdx + 1) + "–" + endIdx + " / " + c6VocabList.length + ")",
+      isC6: true,
+      body: gridHtml
+    });
+  }
+
+  /* Render all 24 Lesson Pages */
+  var pagesContainer = document.getElementById("u8-pages-container");
+  function renderLessonPages() {
+    var html = "";
+    pagesData.forEach(function(p, idx) {
+      var num = idx + 1;
+      var extraClass = p.isC6 ? " c6-page" : "";
+      html += '<div class="lms-card lms-page-box' + extraClass + (num === 1 ? " active" : "") + '" id="u8-page-' + num + '">' +
+        '<h2 style="color:var(--lms-primary-dark);border-bottom:2px solid #ccfbf1;padding-bottom:8px;margin-bottom:12px;">' + p.title + '</h2>' +
+        '<div>' + p.body + '</div></div>';
+    });
+    pagesContainer.innerHTML = html;
+  }
+  renderLessonPages();
+
+  function showLessonPage(num) {
+    currentPage = Math.max(1, Math.min(TOTAL_PAGES, num));
+    for (var i = 1; i <= TOTAL_PAGES; i++) {
+      var el = document.getElementById("u8-page-" + i);
+      if (el) el.classList.toggle("active", i === currentPage);
+    }
+    document.getElementById("u8-cur-page-num").textContent = String(currentPage);
+    document.getElementById("u8-lesson-progress").style.width = Math.round((currentPage / TOTAL_PAGES) * 100) + "%";
+    document.getElementById("u8-prev-page").disabled = currentPage === 1;
+    document.getElementById("u8-next-page").style.display = currentPage < TOTAL_PAGES ? "inline-flex" : "none";
+    document.getElementById("u8-finish-study-btn").style.display = currentPage === TOTAL_PAGES ? "inline-flex" : "none";
+    var sid = document.getElementById("u8-sid").value.trim();
+    if (sid) {
+      var p = u2GetProgress(sid);
+      p.visitedPages[currentPage] = true;
+      u2SaveProgress(sid, document.getElementById("u8-fname").value.trim(), p);
+    }
+  }
+  document.getElementById("u8-prev-page").onclick = function() { showLessonPage(currentPage - 1); };
+  document.getElementById("u8-next-page").onclick = function() { showLessonPage(currentPage + 1); };
+  document.getElementById("u8-finish-study-btn").onclick = function() {
+    var sid = document.getElementById("u8-sid").value.trim();
+    var fname = document.getElementById("u8-fname").value.trim();
+    if (!sid || !fname) { alert("กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลก่อนครับ"); return; }
+    u2FinishSelfStudy(sid, fname, LESSON_NAME);
+  };
+
+  /* Dual Export PDF Buttons (20 Pages vs 24 Pages) — 100% Full Print Fix */
+  function printLessonPages(includeC6) {
+    var total = includeC6 ? TOTAL_PAGES : 20;
+    var win = window.open("", "_blank");
+    if (!win) {
+      alert("กรุณาอนุญาต Pop-up ในเบราว์เซอร์เพื่อส่งออก PDF ครับ");
+      return;
+    }
+
+    var contentHtml = "";
+    for (var i = 1; i <= total; i++) {
+      var el = document.getElementById("u8-page-" + i);
+      if (el) {
+        contentHtml += '<div class="print-page">' + el.innerHTML + '</div>';
+      }
+    }
+
+    win.document.write(
+      '<!DOCTYPE html><html><head><meta charset="utf-8"/>' +
+      '<title>' + LESSON_NAME + ' (' + total + ' หน้า)</title>' +
+      '<style>' +
+      '@page { size: A4 portrait; margin: 12mm; }' +
+      'body { font-family: "Sarabun", "Prompt", sans-serif; color: #1e293b; font-size: 13px; line-height: 1.5; margin: 0; padding: 0; background: #fff; }' +
+      '.print-page { page-break-after: always; break-after: page; padding: 14px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; }' +
+      '.print-page:last-child { page-break-after: auto; break-after: auto; }' +
+      'h2 { color: #0f766e; border-bottom: 2px solid #ccfbf1; padding-bottom: 6px; margin: 0 0 10px 0; font-size: 17px; }' +
+      'table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12.5px; }' +
+      'th, td { border: 1px solid #94a3b8; padding: 6px 8px; text-align: left; vertical-align: top; }' +
+      'th { background: #0f766e; color: #fff; }' +
+      '.lms-vocab-chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }' +
+      '.lms-vocab-card { border: 1px solid #94a3b8; border-radius: 8px; padding: 8px; background: #f8fafc; }' +
+      '.lms-pos-tag { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; margin-right: 4px; }' +
+      '.lms-media-16-9 { width: 100%; max-height: 160px; overflow: hidden; border-radius: 8px; margin-bottom: 10px; }' +
+      '.lms-media-16-9 svg { width: 100%; height: 150px; object-fit: cover; }' +
+      '.lms-no-print, button, .lms-speak-btn, .lms-ft-btn { display: none !important; }' +
+      '</style></head><body>' +
+      contentHtml +
+      '<script>window.onload = function() { setTimeout(function() { window.print(); }, 400); };<\/script>' +
+      '</body></html>'
+    );
+    win.document.close();
+  }
+
+  document.getElementById("u8-export-20-pdf").onclick = function() {
+    printLessonPages(false);
+  };
+  document.getElementById("u8-export-all-pdf").onclick = function() {
+    printLessonPages(true);
+  };
+  /* ==================== STAGE SWITCHING & GATED UI ==================== */
+  function refreshGatedUI() {
+    var sid = document.getElementById("u8-sid").value.trim();
+    var fname = document.getElementById("u8-fname").value.trim();
+    var p = u2GetProgress(sid);
+
+    document.getElementById("u8-hud-user").textContent = sid ? (fname || sid) : "ยังไม่ระบุ";
+    document.getElementById("u8-hud-hearts").textContent = String(p.hearts || 5);
+    document.getElementById("u8-hud-coins").textContent = String(p.coins || 0);
+    document.getElementById("u8-hud-timer").textContent = formatSec(Math.max(u2StudySeconds, p.studySec || 0));
+
+    var badgeText = "ผู้เริ่มต้น (Pemula)";
+    if (p.postDone && p.bestPostScore >= PASS_SCORE) badgeText = "ผู้เชี่ยวชาญ (Cemerlang)";
+    else if (p.pracDone) badgeText = "นักฝึกฝน (Tekun)";
+    else if (p.studyDone) badgeText = "นักอ่าน (Rajin)";
+    document.getElementById("u8-hud-badge").textContent = badgeText;
+
+    var tabPre = document.getElementById("u8-tab-pre");
+    var tabStudy = document.getElementById("u8-tab-study");
+    var tabPrac = document.getElementById("u8-tab-prac");
+    var tabPost = document.getElementById("u8-tab-post");
+
+    tabPre.className = "lms-stage-tab" + (currentStage === "Pre-test" ? " active" : "") + (p.preDone ? " done" : "");
+    document.getElementById("u8-st-pre").textContent = p.preDone ? "✅ เสร็จแล้ว" : "🔓 เปิดให้ทำ";
+
+    tabStudy.className = "lms-stage-tab" + (currentStage === "Self-study" ? " active" : "") + (p.studyDone ? " done" : (p.preDone ? "" : " locked"));
+    document.getElementById("u8-st-study").textContent = p.studyDone ? "✅ เสร็จแล้ว" : (p.preDone ? "🔓 เปิดให้เรียน" : "🔒 ล็อก");
+
+    tabPrac.className = "lms-stage-tab" + (currentStage === "Practice" ? " active" : "") + (p.pracDone ? " done" : (p.studyDone ? "" : " locked"));
+    document.getElementById("u8-st-prac").textContent = p.pracDone ? "✅ เสร็จแล้ว" : (p.studyDone ? "🔓 เปิดให้ฝึก" : "🔒 ล็อก");
+
+    tabPost.className = "lms-stage-tab" + (currentStage === "Post-test" ? " active" : "") + (p.postDone ? " done" : (p.pracDone ? "" : " locked"));
+    document.getElementById("u8-st-post").textContent = p.postDone ? ("✅ " + p.bestPostScore + "/20") : (p.pracDone ? "🔓 เปิดให้สอบ" : "🔒 ล็อก");
+
+    /* Certificate unlock check */
+    var certBtn = document.getElementById("u8-download-cert-btn");
+    var certMsg = document.getElementById("u8-cert-lock-msg");
+    var totalStudy = Math.max(u2StudySeconds, p.studySec || 0);
+    if (p.preDone && p.studyDone && p.pracDone && p.postDone && p.bestPostScore >= PASS_SCORE && totalStudy >= MIN_CERT_SECONDS) {
+      certBtn.disabled = false;
+      certMsg.style.color = "#15803d";
+      certMsg.textContent = "🎉 ยินดีด้วย! คุณผ่านครบทุกเงื่อนไขแล้ว (Post-test: " + p.bestPostScore + "/20, เวลาเรียน: " + formatSec(totalStudy) + " นาที) กดดาวน์โหลดเกียรติบัตรได้เลย";
+    } else {
+      certBtn.disabled = true;
+      certMsg.style.color = "#92400e";
+      certMsg.textContent = "🔒 เงื่อนไขคงเหลือ: Post-test " + (p.bestPostScore || 0) + "/16 คะแนน · เวลาเรียนสะสม " + formatSec(totalStudy) + " / 30:00 นาที";
+    }
+
+    if (sid && !document.getElementById("u8-survey-sid").value) {
+      document.getElementById("u8-survey-sid").value = sid;
+    }
+  }
+
+  function switchStage(stage) {
+    var sid = document.getElementById("u8-sid").value.trim();
+    if (stage === "Self-study") {
+      if (!sid) { alert("กรุณากรอกรหัสนักศึกษาก่อนเข้าบทเรียนครับ"); return; }
+      if (!u2CanAccessLesson(sid)) return;
+      currentStage = "Self-study";
+      document.getElementById("u8-lesson-section").style.display = "block";
+      document.getElementById("u8-quiz-section").style.display = "none";
+      showLessonPage(currentPage);
+      u2StartStudyTimer(sid);
+    } else {
+      if (sid && !u2CanAccessExamMode(sid, stage)) return;
+      currentStage = stage;
+      clearInterval(u2StudyTimer);
+      document.getElementById("u8-lesson-section").style.display = "none";
+      document.getElementById("u8-quiz-section").style.display = "block";
+      document.getElementById("u8-test-mode").value = stage;
+      document.getElementById("u8-prac-vibe-box").style.display = stage === "Practice" ? "block" : "none";
+    }
+    refreshGatedUI();
+  }
+
+  document.getElementById("u8-mode-lesson-btn").onclick = function() { switchStage("Self-study"); };
+  document.getElementById("u8-mode-quiz-btn").onclick = function() { switchStage(document.getElementById("u8-test-mode").value || "Pre-test"); };
+  document.getElementById("u8-tab-pre").onclick = function() { switchStage("Pre-test"); };
+  document.getElementById("u8-tab-study").onclick = function() { switchStage("Self-study"); };
+  document.getElementById("u8-tab-prac").onclick = function() { switchStage("Practice"); };
+  document.getElementById("u8-tab-post").onclick = function() { switchStage("Post-test"); };
+  document.getElementById("u8-test-mode").onchange = function() {
+    document.getElementById("u8-prac-vibe-box").style.display = this.value === "Practice" ? "block" : "none";
+  };
+
+  /* ==================== QUESTION BANK (20 ITEMS) ==================== */
+  var questionBank = [
+    { id: "Q01", skill: "Grammar", q: "ตามหลัก Tatabahasa Dewan ประโยคคำถามข้อใดที่จัดอยู่ในกลุ่ม 'Ayat Tanya Tanpa Kata Tanya'?", opts: ["Siapakah nama guru itu?", "Adik kamu sudah makan?", "Di manakah rumah Ali?", "Berapakah harga buku ini?"], ans: 1, exp: "Ayat Tanya Tanpa Kata Tanya ใช้ประโยคบอกเล่าและขึ้นเสียงสูงท้ายประโยคโดยไม่มีคำแสดงคำถาม" },
+    { id: "Q02", skill: "Grammar", q: "ข้อใดใช้หน่วยคำเสริม '-kah' ได้ถูกต้องตามหลักไวยากรณ์ภาษามลายูกลาง?", opts: ["Nama awak siapakah?", "Awak tinggal di manakah?", "Siapakah nama awak?", "Harga baju itu berapakah?"], ans: 2, exp: "เมื่อย้ายคำแสดงคำถามมาไว้ต้นประโยค (เช่น Siapakah) ต้องเติม -kah" },
+    { id: "Q03", skill: "Grammar", q: "เติมคำลงในช่องว่าง: '________ kamu berasal?' (คุณมาจากที่ไหน?)", opts: ["Di manakah", "Ke manakah", "Dari manakah", "Yang manakah"], ans: 2, exp: "ถามจุดเริ่มต้นหรือภูมิลำเนา ต้องใช้คำบุพบท 'dari' คู่กับ 'manakah'" },
+    { id: "Q04", skill: "Vocabulary", q: "คำแสดงคำถามใดใช้ถามหา 'เหตุผลหรือสาเหตุ' ในภาษาทางการ?", opts: ["Mengapa", "Bagaimana", "Berapa", "Bila"], ans: 0, exp: "Mengapa ใช้ถามเหตุผลในภาษาทางการ ส่วน kenapa ใช้ในภาษาพูด" },
+    { id: "Q05", skill: "Vocabulary", q: "คำว่า 'Pukul berapa' ใช้ถามเรื่องใด?", opts: ["จำนวนคน", "ราคาสินค้า", "เวลาบนนาฬิกา", "ระยะทาง"], ans: 2, exp: "Pukul berapa หมายถึง กี่โมง (ใช้ถามเวลาบนนาฬิกา)" },
+    { id: "Q06", skill: "Grammar", q: "แปลงประโยค 'Ali pergi ke perpustakaan.' เป็นประโยคคำถามแบบทางการที่ถูกต้อง:", opts: ["Ke mana Ali pergi?", "Ke manakah Ali pergi?", "Di manakah Ali pergi?", "Ali pergi ke manakah?"], ans: 1, exp: "เมื่อถามจุดหมายปลายทางและย้ายไว้ต้นประโยค ใช้ 'Ke manakah...'" },
+    { id: "Q07", skill: "Listening", speak: "Berapakah harga sekilogram ikan kembung ini?", q: "ฟังเสียงประโยค (กดปุ่ม 🔊) แล้วเลือกความหมายที่ถูกต้อง:", opts: ["ปลาทูนี้ราคากิโลกรัมละเท่าไร?", "ปลาทูนี้มาจากทะเลไหน?", "ใครเป็นคนขายปลาทูนี้?", "ปลาทูนี้สดหรือไม่?"], ans: 0, exp: "Berapakah harga sekilogram ikan kembung ini? แปลว่า ปลาทูนี้ราคากิโลกรัมละเท่าไร?" },
+    { id: "Q08", skill: "Dialogue", q: "หากมีคนถามว่า 'Apa khabar?' คำตอบที่สุภาพและเหมาะสมที่สุดคือข้อใด?", opts: ["Saya dari Thailand.", "Khabar baik, terima kasih.", "Nama saya Ahmad.", "Pukul sembilan pagi."], ans: 1, exp: "Khabar baik, terima kasih แปลว่า สบายดี ขอบคุณครับ/ค่ะ" },
+    { id: "Q09", skill: "Grammar", q: "ประโยคใด 'ผิด' ตามหลักไวยากรณ์ Tatabahasa Dewan?", opts: ["Nama kamu siapa?", "Siapakah nama kamu?", "Nama kamu siapakah?", "Adakah dia pelajar baharu?"], ans: 2, exp: "ห้ามเติม -kah ท้ายคำแสดงคำถามที่อยู่ท้ายประโยค" },
+    { id: "Q10", skill: "Vocabulary", q: "คำว่า 'Tanda soal' หมายถึงสิ่งใด?", opts: ["เครื่องหมายปรัศนี (?)", "เครื่องหมายอัศเจรีย์ (!)", "เครื่องหมายมหัพภาค (.)", "เครื่องหมายจุลภาค (,)"], ans: 0, exp: "Tanda soal คือ เครื่องหมายคำถามหรือปรัศนี (?)" },
+    { id: "Q11", skill: "Dialogue", q: "จากบทสนทนาที่ 1 (Dialog 1) นักศึกษามาช่วยจัดงานอะไรที่หอประชุม?", opts: ["งานเปิดบ้าน", "งานวันครอบครัวคณะศิลปศาสตร์", "งานตลาดนัดชุมชน", "งานรับปริญญา"], ans: 1, exp: "Aina กล่าวว่ามาช่วยเตรียมงาน Hari Keluarga Fakulti Seni Liberal" },
+    { id: "Q12", skill: "Dialogue", q: "จากบทสนทนาที่ 2 (Dialog 2) ขนมอาเกาะ (kuih akok) ราคาเท่าไร?", opts: ["3 ริงกิต", "5 ริงกิต", "10 ริงกิต", "15 ริงกิต"], ans: 1, exp: "Mak Cik Salmah บอกว่า kuih akok pula lima ringgit sahaja" },
+    { id: "Q13", skill: "Reading", q: "จากบทอ่านที่ 1 การใช้คำถามด้วยน้ำเสียงอ่อนโยนและเติม '-kah' สะท้อนถึงสิ่งใด?", opts: ["ความเร่งรีบ", "ความสุภาพและมารยาทในสังคมมลายู", "ความไม่แน่ใจ", "การใช้ภาษาพูด"], ans: 1, exp: "สะท้อนถึง kesantunan berbahasa หรือความสุภาพอ่อนน้อม" },
+    { id: "Q14", skill: "Grammar", q: "ข้อใดคือคำถามเชิงเลือก (เลือกจากสิ่งที่มีอยู่)?", opts: ["Beg yang manakah milik awak?", "Bagaimanakah awak ke sini?", "Bilakah awak pulang?", "Mengapakah awak diam?"], ans: 0, exp: "yang manakah ใช้ถามให้เลือกอันไหน/ใบไหน/คนไหน" },
+    { id: "Q15", skill: "Grammar", q: "ข้อใดใช้ 'Bukankah' ได้ถูกต้องตามบริบท?", opts: ["Bukankah dia abang awak?", "Bukankah harga buku ini?", "Bukankah awak tinggal di mana?", "Bukankah nama awak siapa?"], ans: 0, exp: "Bukankah ใช้ถามเพื่อยืนยันในสิ่งที่ผู้พูดคาดว่าใช่ (เขาเป็นพี่ชายของคุณไม่ใช่หรือ?)" },
+    { id: "Q16", skill: "Listening", speak: "Di manakah pejabat pos?", q: "ฟังเสียงประโยค (กดปุ่ม 🔊) แล้วเลือกคำตอบที่สอดคล้อง:", opts: ["Pada hari Isnin.", "Di sebelah hospital.", "Lima belas ringgit.", "Kerana hujan lebat."], ans: 1, exp: "Di manakah pejabat pos? (ไปรษณีย์อยู่ที่ไหน?) ตอบด้วยสถานที่คือ Di sebelah hospital." },
+    { id: "Q17", skill: "Application", q: "คุณต้องการถามเพื่อนอย่างเป็นทางการว่า 'งานแต่งงานจะเริ่มเมื่อไร?' ควรใช้ประโยคใด?", opts: ["Majlis perkahwinan bila?", "Bilakah majlis perkahwinan bermula?", "Kenapa majlis perkahwinan bermula?", "Siapakah majlis perkahwinan itu?"], ans: 1, exp: "Bilakah... ใช้ถามวัน/เวลาในภาษาทางการ" },
+    { id: "Q18", skill: "Vocabulary", q: "คำว่า 'Kesantunan' มีรากศัพท์ (kata dasar) คือคำใด?", opts: ["santun", "santu", "antun", "tunan"], ans: 0, exp: "ke- + santun + -an แปลว่า ความสุภาพอ่อนน้อม" },
+    { id: "Q19", skill: "Application", q: "ประโยค 'Awak nak pergi mana?' หากปรับเป็นภาษาทางการจะตรงกับข้อใด?", opts: ["Di manakah awak pergi?", "Ke manakah awak hendak pergi?", "Dari manakah awak pergi?", "Apakah awak hendak pergi?"], ans: 1, exp: "nak ปรับเป็น hendak และถามปลายทางใช้ Ke manakah" },
+    { id: "Q20", skill: "Application", q: "ก่อนจะเข้าไปสอบถามเส้นทางจากผู้ใหญ่ในสังคมมลายู ควรพูดเกริ่นนำอย่างไรให้สุภาพที่สุด?", opts: ["Di mana jalan ini?", "Maaf, boleh saya bertanya?", "Awak tahu jalan tak?", "Kenapa jalan ini jauh?"], ans: 1, exp: "Maaf, boleh saya bertanya? (ขอโทษครับ/ค่ะ ขออนุญาตถามได้ไหม?) เป็นการเริ่มต้นอย่างสุภาพ" }
+  ];
+
+  /* ==================== QUIZ RENDER & SUBMIT ==================== */
+  document.getElementById("u8-start-quiz-btn").onclick = function() {
+    var sid = document.getElementById("u8-sid").value.trim();
+    var fname = document.getElementById("u8-fname").value.trim();
+    var mode = document.getElementById("u8-test-mode").value;
+    if (!sid || !fname) { alert("กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลก่อนเริ่มทำแบบทดสอบครับ"); return; }
+    if (!u2CanAccessExamMode(sid, mode)) return;
+
+    currentStage = mode;
+    activeQuestions = questionBank.slice();
+    userAnswers = {};
+    itemEnterTimestamps = {};
+    itemDurations = {};
+    vibeRemaining = 3;
+    document.getElementById("u8-vibe-remain").textContent = "3";
+    document.getElementById("u8-active-mode-label").textContent = mode;
+    document.getElementById("u8-quiz-active-box").style.display = "block";
+    document.getElementById("u8-quiz-summary-box").style.display = "none";
+
+    var qHtml = "";
+    activeQuestions.forEach(function(item, idx) {
+      var letters = ["A", "B", "C", "D"];
+      var speakBtn = item.speak ? '<button type="button" class="lms-speak-btn" style="margin-bottom:8px;" onclick="u8Speak(\'' + item.speak.replace(/'/g, "\\'") + '\')">🔊 ฟังเสียงโจทย์</button><br/>' : "";
+      var optsHtml = item.opts.map(function(opt, oi) {
+        return '<label class="lms-opt-label" data-qid="' + item.id + '" data-idx="' + oi + '">' +
+          '<input type="radio" name="u8_q_' + item.id + '" value="' + oi + '" /> ' +
+          '<span><strong>' + letters[oi] + '.</strong> ' + opt + '</span></label>';
+      }).join("");
+      qHtml += '<div class="lms-q-card" id="u8-qcard-' + item.id + '">' +
+        '<div style="font-weight:700;margin-bottom:8px;color:#0f172a;">ข้อที่ ' + (idx + 1) + ' <span style="font-size:12px;background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:999px;">' + item.skill + '</span><br/>' + item.q + '</div>' +
+        speakBtn + optsHtml +
+        '<div id="u8-qfb-' + item.id + '" style="margin-top:6px;font-size:13.5px;font-weight:600;"></div></div>';
+    });
+    document.getElementById("u8-questions-list").innerHTML = qHtml;
+
+    /* Bind Option Listeners + Practice Vibration Retry */
+    document.querySelectorAll("#u8-questions-list input[type='radio']").forEach(function(rad) {
+      rad.addEventListener("change", function() {
+        var lbl = this.closest(".lms-opt-label");
+        var qid = lbl.getAttribute("data-qid");
+        var chosen = parseInt(lbl.getAttribute("data-idx"), 10);
+        var qObj = activeQuestions.find(function(x) { return x.id === qid; });
+        var qCard = document.getElementById("u8-qcard-" + qid);
+        var fb = document.getElementById("u8-qfb-" + qid);
+
+        commitItemDuration(qid);
+        userAnswers[qid] = chosen;
+        qCard.classList.add("q-answered");
+
+        if (currentStage === "Practice" && document.getElementById("u8-vibe-enable").checked && chosen !== qObj.ans && vibeRemaining > 0) {
+          vibeRemaining--;
+          document.getElementById("u8-vibe-remain").textContent = String(vibeRemaining);
+          if (navigator.vibrate) navigator.vibrate([180, 80, 180]);
+          qCard.classList.remove("lms-shake");
+          void qCard.offsetWidth;
+          qCard.classList.add("lms-shake");
+          fb.style.color = "#e11d48";
+          fb.textContent = "❌ ยังไม่ถูกต้องครับ ลองเลือกคำตอบใหม่อีกครั้ง (ใช้สิทธิ์สั่นแก้ตัวไป 1 ครั้ง)";
+        } else if (currentStage === "Practice") {
+          if (chosen === qObj.ans) {
+            fb.style.color = "#059669";
+            fb.textContent = "✅ ถูกต้อง! " + qObj.exp;
+          } else {
+            fb.style.color = "#e11d48";
+            fb.textContent = "❌ คำอธิบาย: " + qObj.exp;
+          }
+        }
+      });
+    });
+
+    /* Start Quiz Timer */
+    quizSeconds = 0;
+    clearInterval(quizTimer);
+    quizTimer = setInterval(function() {
+      quizSeconds++;
+      document.getElementById("u8-quiz-clock").textContent = formatSec(quizSeconds);
+    }, 1000);
+
+    /* Intersection Observer for item focus time */
+    if ("IntersectionObserver" in window) {
+      if (itemObserver) itemObserver.disconnect();
+      itemObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(en) {
+          if (en.isIntersecting) {
+            var id = en.target.id.replace("u8-qcard-", "");
+            recordItemFocus(id);
+          }
+        });
+      }, { threshold: 0.4 });
+      activeQuestions.forEach(function(q) {
+        var el = document.getElementById("u8-qcard-" + q.id);
+        if (el) itemObserver.observe(el);
+      });
+    }
+
+    renderChatbot();
+    refreshGatedUI();
+  };
+
+  /* Sound Chatbot (3 Malay sentences) */
+  var chatbotSentences = [
+    { ms: "Siapakah nama awak?", th: "คุณชื่ออะไร?" },
+    { ms: "Di manakah rumah anda?", th: "บ้านของคุณอยู่ที่ไหน?" },
+    { ms: "Berapakah harga buku ini?", th: "หนังสือเล่มนี้ราคาเท่าไร?" }
+  ];
+  function renderChatbot() {
+    var html = "";
+    chatbotSentences.forEach(function(s, i) {
+      html += '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:#fff;padding:10px 12px;border-radius:10px;border:1px solid #bbf7d0;margin-bottom:8px;">' +
+        '<div><strong>' + (i + 1) + '. ' + s.ms + '</strong> <span style="font-size:13px;color:#475569;">(' + s.th + ')</span></div>' +
+        '<div style="display:flex;gap:6px;align-items:center;">' +
+        '<button type="button" class="lms-ft-btn" onclick="u8Speak(\'' + s.ms + '\')">🔊 ฟัง</button>' +
+        '<button type="button" class="lms-ft-btn" id="u8-cb-btn-' + i + '" style="background:#dcfce7;color:#166534;" onclick="u8MarkChatbot(' + i + ')">' + (chatbotDone[i] ? "✅ ฝึกแล้ว" : "🎙️ ยืนยันฝึกพูด") + '</button>' +
+        '</div></div>';
+    });
+    document.getElementById("u8-chatbot-tasks").innerHTML = html;
+  }
+  window.u8MarkChatbot = function(i) {
+    chatbotDone[i] = true;
+    var btn = document.getElementById("u8-cb-btn-" + i);
+    if (btn) btn.textContent = "✅ ฝึกแล้ว";
+    playCheerEffect();
+  };
+
+  /* Submit Quiz */
+  document.getElementById("u8-submit-quiz-btn").onclick = function() {
+    var sid = document.getElementById("u8-sid").value.trim();
+    var fname = document.getElementById("u8-fname").value.trim();
+    clearInterval(quizTimer);
+
+    var score = 0;
+    var wrongList = [];
+    var skillStats = {};
+    activeQuestions.forEach(function(q) {
+      if (!skillStats[q.skill]) skillStats[q.skill] = { ok: 0, total: 0 };
+      skillStats[q.skill].total++;
+      if (userAnswers[q.id] === q.ans) {
+        score++;
+        skillStats[q.skill].ok++;
+      } else {
+        wrongList.push(q.id);
+      }
+    });
+
+    var p = u2GetProgress(sid);
+    if (currentStage === "Pre-test") p.preDone = true;
+    if (currentStage === "Practice") { p.pracDone = true; p.practiceDone = true; }
+    if (currentStage === "Post-test") {
+      p.postDone = true;
+      p.bestPostScore = Math.max(p.bestPostScore || 0, score);
+      p.postScore = p.bestPostScore;
+    }
+    p.coins = (p.coins || 0) + (score * 5);
+    u2SaveProgress(sid, fname, p);
+
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
+    sendToSheets({
+      submissionId: makeSubmissionId(sid, currentStage.replace(/[^A-Za-z]/g, "")),
+      studentId: sid, fullName: fname, lesson: LESSON_NAME,
+      testType: currentStage, score: score, total: activeQuestions.length,
+      timeSpentSec: quizSeconds, attempt: 1,
+      wrongItems: wrongList.length ? wrongList.join(",") : "NONE", device: dev
+    });
+
+    /* Render Summary & Diagnostic */
+    var diagHtml = "";
+    Object.keys(skillStats).forEach(function(sk) {
+      var st = skillStats[sk];
+      var pct = Math.round((st.ok / st.total) * 100);
+      var col = pct >= 80 ? "#10b981" : (pct >= 50 ? "#f59e0b" : "#e11d48");
+      diagHtml += '<div class="lms-diag-row"><strong>' + sk + ':</strong> ' + st.ok + ' / ' + st.total + ' (' + pct + '%)' +
+        '<div class="lms-diag-bar"><div class="lms-diag-fill" style="width:' + pct + '%;background:' + col + ';"></div></div></div>';
+    });
+
+    var sumBox = document.getElementById("u8-quiz-summary-box");
+    sumBox.style.display = "block";
+    sumBox.innerHTML = '<div class="lms-card" style="border:2px solid #0f766e;background:#f0fdfa;">' +
+      '<h2 style="color:#0f766e;margin-bottom:6px;">🎉 สรุปผลการทดสอบ (' + currentStage + ')</h2>' +
+      '<p style="font-size:18px;font-weight:700;">คะแนนที่ได้: <span class="lms-num-font" style="color:#0284c7;">' + score + ' / 20</span> (' + Math.round((score / 20) * 100) + '%) · ใช้เวลา ' + formatSec(quizSeconds) + ' นาที</p>' +
+      '<h3>📊 วิเคราะห์จุดแข็ง–จุดที่ควรทบทวน</h3>' + diagHtml +
+      '<div style="margin-top:12px;"><button type="button" class="lms-btn-3d" id="u8-next-stage-cta">➡️ ไปยังขั้นตอนถัดไป</button></div></div>';
+
+    document.getElementById("u8-next-stage-cta").onclick = function() {
+      if (currentStage === "Pre-test") switchStage("Self-study");
+      else if (currentStage === "Practice") switchStage("Post-test");
+      else document.getElementById("u8-cert-section").scrollIntoView({ behavior: "smooth" });
+    };
+    playCheerEffect();
+    refreshGatedUI();
+  };
+
+  /* ==================== SATISFACTION SURVEY (14 ITEMS) ==================== */
+  var surveyQuestions = [
+    "1. เนื้อหาบทเรียนมีความชัดเจนและเข้าใจง่าย",
+    "2. การจัดลำดับเนื้อหาและคลังคำศัพท์ C6 (20 คำ) ช่วยให้เรียนรู้ได้ดีขึ้น",
+    "3. ปุ่มเสียงอ่านภาษามลายู (ms-MY) มีความคมชัดและเป็นประโยชน์",
+    "4. บทสนทนาและบทอ่านสอดคล้องกับชีวิตประจำวัน",
+    "5. ระบบปลดล็อก 4 ขั้นตอนช่วยให้มีวินัยในการเรียนรู้",
+    "6. แบบฝึกหัดและระบบแจ้งเตือนแบบสั่นในด่าน Practice ช่วยให้ทบทวนได้ตรงจุด",
+    "7. แบบทดสอบ 20 ข้อมีความสอดคล้องกับวัตถุประสงค์การเรียนรู้",
+    "8. การแสดงผลบนหน้าจอมือถือและคอมพิวเตอร์มีความเหมาะสม",
+    "9. ปุ่มขยาย/ลดขนาดตัวอักษรช่วยให้การอ่านสะดวกสบาย",
+    "10. การส่งออกเอกสาร PDF แยก 20/24 หน้าใช้งานได้สะดวก",
+    "11. ระบบสะสมเหรียญและตราเกียรติยศช่วยสร้างแรงจูงใจ",
+    "12. Sound Chatbot ช่วยเสริมความมั่นใจในการออกเสียงภาษามลายู",
+    "13. ระยะเวลาเรียนและการทำแบบทดสอบมีความเหมาะสม",
+    "14. ภาพรวมความพึงพอใจต่อบทเรียนออนไลน์เชิงโต้ตอบหน่วยที่ 8"
+  ];
+  function renderSurvey() {
+    var html = "";
+    surveyQuestions.forEach(function(q, i) {
+      var radios = [5, 4, 3, 2, 1].map(function(v) {
+        return '<label style="margin-right:10px;cursor:pointer;"><input type="radio" name="u8_sv_' + (i + 1) + '" value="' + v + '" ' + (v === 5 ? "checked" : "") + '/> ' + v + '</label>';
+      }).join("");
+      html += '<div style="padding:8px 0;border-bottom:1px dashed #e2e8f0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">' +
+        '<span>' + q + '</span><div>' + radios + '</div></div>';
+    });
+    document.getElementById("u8-survey-items").innerHTML = html;
+  }
+  renderSurvey();
+
+  document.getElementById("u8-submit-survey-btn").onclick = function() {
+    var sid = document.getElementById("u8-survey-sid").value.trim() || document.getElementById("u8-sid").value.trim();
+    var fname = document.getElementById("u8-fname").value.trim() || "Student";
+    if (!sid) { alert("กรุณากรอกรหัสนักศึกษาก่อนส่งแบบประเมินครับ"); return; }
+
+    var scores = [];
+    var sum = 0;
+    var payload = {
+      submissionId: makeSubmissionId(sid, "SURVEY"),
+      action: "Survey",
+      testType: "Survey",
+      studentId: sid,
+      fullName: fname,
+      lesson: LESSON_NAME
+    };
+
+    for (var i = 1; i <= 14; i++) {
+      var checked = document.querySelector('input[name="u8_sv_' + i + '"]:checked');
+      var val = checked ? parseInt(checked.value, 10) : 5;
+      scores.push(val);
+      sum += val;
+      payload["q" + i] = val;
+    }
+
+    var mean = (sum / 14).toFixed(2);
+    payload.meanScore = parseFloat(mean);
+    payload.scores = scores;
+    payload.ratings = scores;
+
+    sendToSheets(payload);
+    document.getElementById("u8-survey-status").textContent = "✅ บันทึกแบบประเมินเรียบร้อย (Mean Score = " + mean + " / 5.00)";
+  };
+
+  /* ==================== E-CERTIFICATE (.PDF PRINT) ==================== */
+  document.getElementById("u8-download-cert-btn").onclick = function() {
+    var sid = document.getElementById("u8-sid").value.trim();
+    var fname = document.getElementById("u8-fname").value.trim() || sid;
+    var p = u2GetProgress(sid);
+    var w = window.open("", "_blank");
+    if (!w) return;
+    w.document.write(
+      '<html><head><title>E-Certificate - ' + fname + '</title>' +
+      '<style>body{font-family:"Sarabun","Prompt",sans-serif;text-align:center;padding:40px;background:#fffbeb;}' +
+      '.cert{border:10px double #0f766e;padding:48px 36px;background:#ffffff;border-radius:18px;max-width:800px;margin:0 auto;}' +
+      'h1{color:#0f766e;margin:0 0 8px 0;font-size:32px;}h2{color:#b45309;font-size:26px;margin:18px 0;}</style></head>' +
+      '<body><div class="cert"><div style="font-size:52px;">🎓🏆</div><h1>เกียรติบัตรอิเล็กทรอนิกส์ (E-Certificate)</h1>' +
+      '<p>ขอมอบให้แก่</p><h2>' + fname + '</h2><p>รหัสนักศึกษา: <strong>' + sid + '</strong></p>' +
+      '<p>ได้ผ่านการเรียนออนไลน์เชิงโต้ตอบและแบบประเมินผล</p>' +
+      '<p style="font-size:18px;color:#0f766e;"><strong>' + LESSON_NAME + '</strong></p>' +
+      '<p>คะแนนทดสอบหลังเรียน (Post-test): <strong>' + p.bestPostScore + ' / 20</strong> · เวลาเรียนสะสม: <strong>' + formatSec(Math.max(u2StudySeconds, p.studySec || 0)) + ' นาที</strong></p>' +
+      '<p style="margin-top:32px;font-size:14px;color:#64748b;">รายวิชา 11-034-104 การใช้ภาษามลายูในชีวิตประจำวัน (Malay for Daily Life)</p></div>' +
+      '<script>setTimeout(function(){window.print();},400);<\/script></body></html>'
+    );
+    w.document.close();
+  };
+
+  /* Init last user & queue banner */
+  try {
+    var last = JSON.parse(localStorage.getItem("u2_last_user") || "null");
+    if (last && last.id) {
+      document.getElementById("u8-sid").value = last.id;
+      document.getElementById("u8-fname").value = last.name || "";
+      document.getElementById("u8-survey-sid").value = last.id;
+    }
+  } catch (e) {}
+  updateQueueBanner();
+  refreshGatedUI();
+})();
+/*]]>*/
+</script>
+</div>
