@@ -1707,6 +1707,13 @@
     );
     win.document.close();
   }
+
+  document.getElementById("u8-export-20-pdf").onclick = function() {
+    printLessonPages(false);
+  };
+  document.getElementById("u8-export-all-pdf").onclick = function() {
+    printLessonPages(true);
+  };
   /* ==================== STAGE SWITCHING & GATED UI ==================== */
   function refreshGatedUI() {
     var sid = document.getElementById("u8-sid").value.trim();
