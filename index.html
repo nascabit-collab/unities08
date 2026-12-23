@@ -1659,7 +1659,7 @@
     u2FinishSelfStudy(sid, fname, LESSON_NAME);
   };
 
-  /* Dual Export PDF Buttons (20 Pages vs 24 Pages) — 100% Full Print Fix */
+  /* Dual Export PDF Buttons (20 Pages vs 24 Pages) — Continuous flow ONLY for 24 pages */
   function printLessonPages(includeC6) {
     var total = includeC6 ? TOTAL_PAGES : 20;
     var win = window.open("", "_blank");
@@ -1676,13 +1676,19 @@
       }
     }
 
+    // ถ้าเป็น 24 หน้า (includeC6 === true) ให้เรียงต่อกัน ไม่บังคับตัดขึ้นหน้าใหม่
+    // ถ้าเป็น 20 หน้า (includeC6 === false) ให้ตัดขึ้นหน้าใหม่ทุกหน้าเหมือนเดิม
+    var pageBreakCss = includeC6
+      ? 'page-break-after: auto; break-after: auto; page-break-inside: avoid; break-inside: avoid; margin-bottom: 14px;'
+      : 'page-break-after: always; break-after: page; margin-bottom: 10px;';
+
     win.document.write(
       '<!DOCTYPE html><html><head><meta charset="utf-8"/>' +
       '<title>' + LESSON_NAME + ' (' + total + ' หน้า)</title>' +
       '<style>' +
       '@page { size: A4 portrait; margin: 12mm; }' +
       'body { font-family: "Sarabun", "Prompt", sans-serif; color: #1e293b; font-size: 13px; line-height: 1.5; margin: 0; padding: 0; background: #fff; }' +
-      '.print-page { page-break-after: always; break-after: page; padding: 14px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; }' +
+      '.print-page { ' + pageBreakCss + ' padding: 14px; border: 1px solid #cbd5e1; border-radius: 10px; }' +
       '.print-page:last-child { page-break-after: auto; break-after: auto; }' +
       'h2 { color: #0f766e; border-bottom: 2px solid #ccfbf1; padding-bottom: 6px; margin: 0 0 10px 0; font-size: 17px; }' +
       'table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12.5px; }' +
@@ -1701,13 +1707,6 @@
     );
     win.document.close();
   }
-
-  document.getElementById("u8-export-20-pdf").onclick = function() {
-    printLessonPages(false);
-  };
-  document.getElementById("u8-export-all-pdf").onclick = function() {
-    printLessonPages(true);
-  };
   /* ==================== STAGE SWITCHING & GATED UI ==================== */
   function refreshGatedUI() {
     var sid = document.getElementById("u8-sid").value.trim();
