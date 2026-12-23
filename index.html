@@ -1941,7 +1941,54 @@
     playCheerEffect();
   };
 
-  /* Submit Quiz */
+ /* ==================== QUIZ DIAGNOSTIC MAP (UNIT 8: Q01-Q20) ==================== */
+  var U8_DIAG_MAP = {
+    "Q01": { page: 4,  hint: "Ayat Tanya Tanpa Kata Tanya ใช้ประโยคบอกเล่าและขึ้นเสียงสูงท้ายประโยคโดยไม่มีคำแสดงคำถาม" },
+    "Q02": { page: 6,  hint: "กฎเหล็ก DBP: เมื่อย้ายคำแสดงคำถามมาไว้ต้นประโยค ต้องเติม -kah" },
+    "Q03": { page: 6,  hint: "ถามจุดเริ่มต้นหรือภูมิลำเนา ต้องใช้คำบุพบท 'dari' คู่กับ 'manakah'" },
+    "Q04": { page: 5,  hint: "คำแสดงคำถามใดใช้ถามหาเหตุผลหรือสาเหตุในภาษาทางการ (Mengapa vs Kenapa)" },
+    "Q05": { page: 16, hint: "Pukul berapa ใช้ถามเรื่องเวลาบนนาฬิกา" },
+    "Q06": { page: 17, hint: "เมื่อถามจุดหมายปลายทางและย้ายไว้ต้นประโยค ใช้ 'Ke manakah...'" },
+    "Q07": { page: 10, hint: "ฟังเสียงคำถามเกี่ยวกับราคาสินค้าในตลาดเช้า (Berapakah harga...)" },
+    "Q08": { page: 18, hint: "คำทักทาย 'Apa khabar?' ควรตอบกลับอย่างสุภาพว่าสบายดี" },
+    "Q09": { page: 15, hint: "ห้ามเติม -kah ท้ายคำแสดงคำถามที่อยู่ท้ายประโยค" },
+    "Q10": { page: 3,  hint: "Tanda soal คือ เครื่องหมายที่ใช้จบประโยคคำถามในภาษาเขียน (?)" },
+    "Q11": { page: 7,  hint: "ย้อนดูบทสนทนาที่ 1 (Dialog 1) ว่าไอนามาช่วยเตรียมงานอะไร" },
+    "Q12": { page: 8,  hint: "ย้อนดูบทสนทนาที่ 2 (Dialog 2) ที่ป้าซัลมะห์บอกราคาขนมอาเกาะ" },
+    "Q13": { page: 9,  hint: "บทอ่านที่ 1 เน้นเรื่องความสุภาพและมารยาทในสังคมมลายู (kesantunan berbahasa)" },
+    "Q14": { page: 13, hint: "คำถามเชิงเลือกในภาษามลายูใช้ 'yang mana / yang manakah'" },
+    "Q15": { page: 13, hint: "Bukankah ใช้ถามเพื่อยืนยันในสิ่งที่ผู้พูดคาดหวังคำตอบว่าใช่" },
+    "Q16": { page: 12, hint: "Di manakah pejabat pos? เป็นคำถามเกี่ยวกับสถานที่" },
+    "Q17": { page: 14, hint: "การถามวันหรือเวลาในภาษาทางการใช้ Bilakah..." },
+    "Q18": { page: 22, hint: "แยกหน่วยคำเสริม (ke- ... -an) ออกจากคำว่า Kesantunan เพื่อหารากศัพท์" },
+    "Q19": { page: 14, hint: "nak เป็นภาษาพูด ปรับเป็นภาษาทางการว่า hendak และถามปลายทางใช้ Ke manakah" },
+    "Q20": { page: 18, hint: "การขออนุญาตอย่างสุภาพก่อนถามเส้นทางในสังคมมลายูใช้ Maaf, boleh saya bertanya?" }
+  };
+
+  function u8SaveStageSnapshot(sid, stage, data) {
+    if (!sid) return;
+    try {
+      var key = "u8_dash_hist_" + sid;
+      var hist = JSON.parse(localStorage.getItem(key) || "{}");
+      hist[stage] = {
+        score: data.score,
+        total: data.total,
+        pct: Math.round((data.score / data.total) * 100),
+        timeSec: data.timeSec,
+        ts: new Date().toLocaleString("th-TH")
+      };
+      localStorage.setItem(key, JSON.stringify(hist));
+    } catch (e) {}
+  }
+
+  function u8LoadStageSnapshots(sid) {
+    if (!sid) return {};
+    try {
+      return JSON.parse(localStorage.getItem("u8_dash_hist_" + sid) || "{}");
+    } catch (e) { return {}; }
+  }
+
+  /* Submit Quiz (Upgraded with Individual Competency Dashboard & Diagnostic Summary) */
   document.getElementById("u8-submit-quiz-btn").onclick = function() {
     var sid = document.getElementById("u8-sid").value.trim();
     var fname = document.getElementById("u8-fname").value.trim();
@@ -1950,15 +1997,35 @@
     var score = 0;
     var wrongList = [];
     var skillStats = {};
-    activeQuestions.forEach(function(q) {
+    var itemDetails = [];
+    var letters = ["A", "B", "C", "D"];
+
+    activeQuestions.forEach(function(q, idx) {
       if (!skillStats[q.skill]) skillStats[q.skill] = { ok: 0, total: 0 };
       skillStats[q.skill].total++;
-      if (userAnswers[q.id] === q.ans) {
+      var uIdx = userAnswers[q.id];
+      var isOk = (uIdx === q.ans);
+      var meta = U8_DIAG_MAP[q.id] || { page: 1, hint: q.exp };
+
+      if (isOk) {
         score++;
         skillStats[q.skill].ok++;
       } else {
         wrongList.push(q.id);
       }
+
+      itemDetails.push({
+        num: idx + 1,
+        id: q.id,
+        skill: q.skill,
+        page: meta.page,
+        q: q.q,
+        userAns: (uIdx !== undefined && q.opts[uIdx]) ? (letters[uIdx] + ". " + q.opts[uIdx]) : "(ไม่ได้ตอบ)",
+        correctAns: letters[q.ans] + ". " + q.opts[q.ans],
+        ok: isOk,
+        exp: q.exp,
+        hint: meta.hint
+      });
     });
 
     var p = u2GetProgress(sid);
@@ -1972,6 +2039,16 @@
     p.coins = (p.coins || 0) + (score * 5);
     u2SaveProgress(sid, fname, p);
 
+    /* Save snapshot for dashboard comparison */
+    var pctTotal = Math.round((score / activeQuestions.length) * 100);
+    u8SaveStageSnapshot(sid, currentStage, {
+      score: score,
+      total: activeQuestions.length,
+      timeSec: quizSeconds
+    });
+    var hist = u8LoadStageSnapshots(sid);
+
+    /* Send to Google Apps Script (100% original payload untouched) */
     var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
     sendToSheets({
       submissionId: makeSubmissionId(sid, currentStage.replace(/[^A-Za-z]/g, "")),
@@ -1981,23 +2058,112 @@
       wrongItems: wrongList.length ? wrongList.join(",") : "NONE", device: dev
     });
 
-    /* Render Summary & Diagnostic */
+    /* Cheer message */
+    var cheerThai = "";
+    var cheerMalay = "";
+    if (score >= 18) {
+      cheerThai = "ดีเยี่ยมมาก! คุณเชี่ยวชาญการใช้ประโยคคำถามภาษามลายูอย่างยอดเยี่ยม";
+      cheerMalay = "Cemerlang sekali! Anda sangat hebat dalam menguasai ayat tanya bahasa Melayu.";
+    } else if (score >= 12) {
+      cheerThai = "เก่งมาก! พยายามทบทวนอีกนิดจะได้คะแนนเต็มแน่นอน";
+      cheerMalay = "Bagus! Teruskan usaha anda, anda hampir mencapai tahap cemerlang.";
+    } else {
+      cheerThai = "เป็นกำลังใจให้ พยายามอีกครั้ง ไม่เป็นไรนะ ไม่มีคำว่าสายสำหรับการเรียนรู้";
+      cheerMalay = "Jangan berputus asa, cuba lagi! Tidak mengapa, tiada istilah terlambat untuk belajar.";
+    }
+
+    /* Comparison Cards: Pre-test / Practice / Post-test */
+    var stageCards = [
+      { key: "Pre-test", label: "ก่อนเรียน (Pre-test)", color: "#0284c7" },
+      { key: "Practice", label: "ขณะเรียน (Practice)", color: "#f59e0b" },
+      { key: "Post-test", label: "หลังเรียน (Post-test)", color: "#10b981" }
+    ].map(function(sl) {
+      var rec = hist[sl.key];
+      return '<div style="border:2px solid ' + sl.color + ';border-radius:12px;padding:10px 12px;background:#fff;">' +
+        '<div style="font-size:12px;font-weight:700;color:' + sl.color + ';">' + sl.label + '</div>' +
+        (rec
+          ? '<div style="font-size:20px;font-weight:700;color:#1e293b;">' + rec.score + ' / ' + rec.total + ' (' + rec.pct + '%)</div><div style="font-size:12px;color:#64748b;">ใช้เวลา ' + formatSec(rec.timeSec) + ' นาที</div>'
+          : '<div style="font-size:14px;color:#94a3b8;margin-top:4px;">ยังไม่มีผลคะแนน</div>') +
+        '</div>';
+    }).join("");
+
+    /* 6-Skill Diagnostic Bars */
     var diagHtml = "";
+    var tableRows = "";
     Object.keys(skillStats).forEach(function(sk) {
       var st = skillStats[sk];
       var pct = Math.round((st.ok / st.total) * 100);
       var col = pct >= 80 ? "#10b981" : (pct >= 50 ? "#f59e0b" : "#e11d48");
-      diagHtml += '<div class="lms-diag-row"><strong>' + sk + ':</strong> ' + st.ok + ' / ' + st.total + ' (' + pct + '%)' +
+      diagHtml += '<div class="lms-diag-row">' +
+        '<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;">' +
+          '<span>' + sk + ': ' + st.ok + ' / ' + st.total + ' (' + pct + '%)</span>' +
+          '<span style="color:' + col + ';">' + (pct >= 80 ? "💪 จุดแข็ง" : "📌 ควรทบทวน") + '</span>' +
+        '</div>' +
         '<div class="lms-diag-bar"><div class="lms-diag-fill" style="width:' + pct + '%;background:' + col + ';"></div></div></div>';
+      tableRows += '<tr><td>' + sk + '</td><td>' + st.ok + ' / ' + st.total + '</td><td>' + (pct >= 80 ? "🌟 ดีเยี่ยม (" + pct + "%)" : "📌 ควรทบทวน (" + pct + "%)") + '</td></tr>';
     });
+
+    /* Mode-specific item feedback */
+    var detailHtml = "";
+    if (currentStage === "Pre-test") {
+      detailHtml += '<h3>2. รายการข้อผิดพลาดที่ต้องทบทวน (รายข้อ)</h3>' +
+        '<p style="font-size:14px;color:#1e40af;background:#eff6ff;padding:10px 12px;border-radius:10px;">' +
+        'ℹ️ <strong>โหมด Pre-test</strong> จะสรุปหัวข้อที่ตอบผิดและระบุหน้าเนื้อหาเพื่อนำไปศึกษาต่อในบทเรียน (สงวนเฉลยคำตอบที่ถูกต้องไว้จนกว่าจะจบการเรียน):</p>';
+      var preWrongs = itemDetails.filter(function(d) { return !d.ok; });
+      if (!preWrongs.length) {
+        detailHtml += '<div style="padding:12px;background:#ecfdf5;border-radius:10px;color:#065f46;">🎉 ยอดเยี่ยมมาก! คุณตอบถูกทุกข้อในแบบทดสอบก่อนเรียน</div>';
+      } else {
+        detailHtml += '<div style="display:grid;gap:8px;">' + preWrongs.map(function(d, i) {
+          return '<div style="border-left:4px solid #ef4444;background:#fef2f2;padding:10px 12px;border-radius:8px;font-size:14px;">' +
+            '<strong>' + (i + 1) + '. ' + d.id + ': ผิด</strong> | ด้าน: <strong>' + d.skill + '</strong><br/>' +
+            '💡 <em>ใบ้และแนวคิด:</em> ' + d.hint + ' — <strong><a href="javascript:void(0)" onclick="u8JumpToPage(' + d.page + ');">ทบทวนหน้า ' + d.page + '</a></strong></div>';
+        }).join("") + '</div>';
+      }
+    } else if (currentStage === "Practice") {
+      detailHtml += '<h3>2. สรุปผลการฝึกรายข้อ (ไม่เฉลยคำตอบที่ผิด — ใช้ใบ้และเหตุผลเพื่อทบทวน)</h3><div style="display:grid;gap:8px;">' +
+        itemDetails.map(function(d) {
+          if (d.ok) {
+            return '<div style="border-left:4px solid #10b981;background:#ecfdf5;padding:10px 12px;border-radius:8px;font-size:14px;">' +
+              '<strong>' + d.num + '. ' + d.id + ': ถูก</strong> | เหตุผล: ' + d.exp + '</div>';
+          }
+          return '<div style="border-left:4px solid #f59e0b;background:#fffbeb;padding:10px 12px;border-radius:8px;font-size:14px;">' +
+            '<strong>' + d.num + '. ' + d.id + ': ผิด</strong> | ใบ้และเหตุผล: ' + d.hint + ' — <strong><a href="javascript:void(0)" onclick="u8JumpToPage(' + d.page + ');">ทบทวนหน้า ' + d.page + '</a></strong></div>';
+        }).join("") + '</div>';
+    } else {
+      detailHtml += '<h3>2. เฉลยละเอียดรายข้อพร้อมคำอธิบายเหตุผล (Post-test)</h3><div style="display:grid;gap:8px;">' +
+        itemDetails.map(function(d) {
+          return '<div style="border-left:4px solid ' + (d.ok ? "#10b981" : "#ef4444") + ';background:#f8fafc;padding:12px;border-radius:8px;font-size:14px;">' +
+            '<div><strong>' + d.num + '. ' + d.id + ' [' + d.skill + ']:</strong> ' + d.q + '</div>' +
+            '<div style="color:' + (d.ok ? "#065f46" : "#b91c1c") + ';margin-top:4px;">คำตอบของคุณ: ' + d.userAns + ' ' +
+              (d.ok ? '✅ ถูกต้อง' : '❌ ผิด (เฉลยที่ถูกต้องคือ: <strong>' + d.correctAns + '</strong>)') + '</div>' +
+            '<div style="font-size:13px;color:#475569;margin-top:4px;"><strong>เหตุผล:</strong> ' + d.exp + ' · <em>(อ้างอิงหน้า ' + d.page + ')</em></div></div>';
+        }).join("") + '</div>';
+    }
+
+    /* Save report object for .txt download */
+    window._u8LastReport = {
+      stage: currentStage, sid: sid, fname: fname,
+      score: score, total: activeQuestions.length, pct: pctTotal,
+      timeFormatted: formatSec(quizSeconds),
+      skillStats: skillStats, itemDetails: itemDetails
+    };
 
     var sumBox = document.getElementById("u8-quiz-summary-box");
     sumBox.style.display = "block";
     sumBox.innerHTML = '<div class="lms-card" style="border:2px solid #0f766e;background:#f0fdfa;">' +
-      '<h2 style="color:#0f766e;margin-bottom:6px;">🎉 สรุปผลการทดสอบ (' + currentStage + ')</h2>' +
-      '<p style="font-size:18px;font-weight:700;">คะแนนที่ได้: <span class="lms-num-font" style="color:#0284c7;">' + score + ' / 20</span> (' + Math.round((score / 20) * 100) + '%) · ใช้เวลา ' + formatSec(quizSeconds) + ' นาที</p>' +
+      '<h2 style="color:#0f766e;margin-bottom:6px;">📊 สรุปผลการประเมิน (' + currentStage + ') และแดชบอร์ดสมรรถนะรายบุคคล</h2>' +
+      '<div style="font-size:16px;margin-bottom:12px;"><strong>ผู้เรียน:</strong> ' + fname + ' (' + sid + ')<br/>' +
+        '<span style="font-size:20px;font-weight:700;color:#0284c7;">คะแนนที่ได้: ' + score + ' / 20 (' + pctTotal + '%)</span> · ใช้เวลา <strong>' + formatSec(quizSeconds) + ' นาที</strong></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px;">' + stageCards + '</div>' +
+      '<div style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:12px;padding:12px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">' +
+        '<div><strong>💖 ข้อความให้กำลังใจ:</strong> ' + cheerThai + '<br/><em style="color:#92400e;">"' + cheerMalay + '"</em></div>' +
+        '<button type="button" class="lms-speak-btn" onclick="u8Speak(\'' + cheerMalay.replace(/'/g, "\\'") + '\')">🔊 ฟังเสียงให้กำลังใจ (ms-MY)</button></div>' +
       '<h3>📊 วิเคราะห์จุดแข็ง–จุดที่ควรทบทวน</h3>' + diagHtml +
-      '<div style="margin-top:12px;"><button type="button" class="lms-btn-3d" id="u8-next-stage-cta">➡️ ไปยังขั้นตอนถัดไป</button></div></div>';
+      '<h3 style="margin-top:14px;">1. ตารางวิเคราะห์สมรรถนะรายหัวข้อ (Competency Analysis)</h3>' +
+      '<table class="lms-table"><thead><tr><th>ทักษะ / หัวข้อ</th><th>ตอบถูก</th><th>ผลการประเมิน</th></tr></thead><tbody>' + tableRows + '</tbody></table>' +
+      '<div style="margin:12px 0;text-align:right;"><button type="button" class="lms-btn-3d lms-btn-outline" onclick="u8DownloadWrongReport()">⬇️ ดาวน์โหลดรายงานข้อที่ผิด (.txt)</button></div>' +
+      detailHtml +
+      '<div style="margin-top:16px;text-align:center;"><button type="button" class="lms-btn-3d" id="u8-next-stage-cta">➡️ ไปยังขั้นตอนถัดไป</button></div></div>';
 
     document.getElementById("u8-next-stage-cta").onclick = function() {
       if (currentStage === "Pre-test") switchStage("Self-study");
@@ -2006,6 +2172,46 @@
     };
     playCheerEffect();
     refreshGatedUI();
+    sumBox.scrollIntoView({ behavior: "smooth" });
+  };
+
+  window.u8JumpToPage = function(pageNum) {
+    switchStage("Self-study");
+    showLessonPage(pageNum);
+  };
+
+  window.u8DownloadWrongReport = function() {
+    var d = window._u8LastReport;
+    if (!d) return;
+    var lines = [
+      "=== สรุปผลการประเมินและรายงานข้อผิดพลาด ===",
+      LESSON_NAME,
+      "โหมดการทดสอบ: " + d.stage,
+      "ผู้เรียน: " + d.fname + " (" + d.sid + ")",
+      "คะแนนที่ได้: " + d.score + " / " + d.total + " (" + d.pct + "%) · ใช้เวลา " + d.timeFormatted + " นาที",
+      "",
+      "[วิเคราะห์จุดแข็ง–จุดที่ควรทบทวน]"
+    ];
+    Object.keys(d.skillStats).forEach(function(sk) {
+      var st = d.skillStats[sk];
+      lines.push(sk + ": " + st.ok + " / " + st.total + " (" + Math.round((st.ok / st.total) * 100) + "%)");
+    });
+    lines.push("", "[รายละเอียดรายข้อ]");
+    d.itemDetails.forEach(function(it) {
+      if (d.stage === "Pre-test") {
+        if (!it.ok) lines.push(it.num + ". " + it.id + ": ผิด | ใบ้และเหตุผล: " + it.hint + " | ทบทวนหน้า " + it.page);
+      } else if (d.stage === "Practice") {
+        if (it.ok) lines.push(it.num + ". " + it.id + ": ถูก | เหตุผล: " + it.exp);
+        else lines.push(it.num + ". " + it.id + ": ผิด | ใบ้และเหตุผล: " + it.hint + " | ทบทวนหน้า " + it.page);
+      } else {
+        lines.push(it.num + ". " + it.id + ": " + (it.ok ? "ถูก" : "ผิด (เฉลย: " + it.correctAns + ")") + " | เหตุผล: " + it.exp + " (หน้า " + it.page + ")");
+      }
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Report_Unit8_" + d.stage + "_" + d.sid + ".txt";
+    a.click();
   };
 
   /* ==================== SATISFACTION SURVEY (14 ITEMS) ==================== */
